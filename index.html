@@ -30,6 +30,7 @@ h2.j{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
 .k img{width:100%;height:clamp(180px,30vw,300px);object-fit:cover;display:block}.k article>div{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}.k h2{margin:0 0 6px}.k p{margin-bottom:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .tbl{min-height:48px;display:flex;align-items:center;padding:9px 18px;border:2px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}.tbl.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
+.k .to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k .to .tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}.k .to img{height:100%;min-height:240px}@media(max-width:760px){.k .to{grid-template-columns:minmax(0,1fr)}.k .to img{min-height:0;height:170px}}
 .f{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.f li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:22px;align-items:center;padding:16px}
 .f img,.f .kosong{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-weight:800}
 .f h3{margin:0 0 4px;font-size:21px;line-height:1.2}.f p{margin:0 0 4px}.f .row{margin:0;padding:0}
@@ -43,14 +44,16 @@ h2.j{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
 <article><img src="saraf/cbhigh.jpg" alt="Foto mikroskop cerebellum"><div><h2>Jaringan saraf</h2><p>Cerebellum, medulla spinalis, nervus perifer, ganglia, dan reseptor sensorik.</p><p data-k="kuis-histo-saraf-1"><b>15 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="saraf/">Kerjakan kuis</a></div></div></article>
 <article><img src="visus/sudut.jpg" alt="Foto mikroskop sudut iridokornealis"><div><h2>Organ visus dan palpebra</h2><p>Bulbus okuli, kornea, iris, retina, papilla optik, glandula lakrimalis, dan palpebra.</p><p data-k="kuis-histo-visus-1"><b>67 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="visus/">Kerjakan kuis</a></div></div></article>
 <article><img src="kulit/pili.jpg" alt="Foto mikroskop potongan melintang rambut"><div><h2>Kulit dan aurikula</h2><p>Aurikula, kulit tebal dan tipis, rambut, korpuskulum Meissner, dan Vater Pacini.</p><p data-k="kuis-histo-kulit-1"><b>62 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="kulit/">Kerjakan kuis</a></div></div></article>
-</div></section>
+</div>
+<h2 class="j" style="margin-top:34px">Tryout gabungan</h2><p>Uji semua praktikum sekaligus dalam satu paket.</p>
+<div class="k"><article class="to"><div class="tf"><img src="saraf/medspin.jpg" alt=""><img src="visus/iris.jpg" alt=""><img src="kulit/meis2.jpg" alt=""></div><div><h2>Paket tryout 30 soal</h2><p>10 soal jaringan saraf, 10 soal organ visus dan palpebra, 10 soal kulit dan aurikula. Soalnya diambil acak, dan skor muncul setelah dikumpulkan.</p><p data-k="kuis-histo-tryout-1"><b>30 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="tryout/">Mulai tryout</a></div></div></article></div></section>
 <section data-tab="materi" hidden><h2 class="j">Materi PDF</h2><p id="jml"></p><ul class="f" id="file"></ul></section>
 <section data-tab="statistik" hidden><h2 class="j">Statistik</h2><p>Perkembangan hasilmu setiap kali menyelesaikan kuis. Data ini hanya tersimpan di browser ini.</p>
-<section class="stat" id="st-saraf"></section><section class="stat" id="st-visus"></section><section class="stat" id="st-kulit"></section></section>
+<section class="stat" id="st-saraf"></section><section class="stat" id="st-visus"></section><section class="stat" id="st-kulit"></section><section class="stat" id="st-tryout"></section></section>
 </main>
-<script src="riwayat.js?v=3"></script><script src="saraf/soal.js?v=3"></script><script src="visus/soal.js?v=4"></script><script src="kulit/soal.js?v=3"></script><script src="materi/daftar.js?v=4"></script><script>
+<script src="riwayat.js?v=6"></script><script src="saraf/soal.js?v=3"></script><script src="visus/soal.js?v=4"></script><script src="kulit/soal.js?v=3"></script><script src="tryout/soal.js?v=6"></script><script src="materi/daftar.js?v=4"></script><script>
 {
-const KUIS=[['saraf','kuis-histo-saraf-1',SOAL_SARAF,'Jaringan saraf'],['visus','kuis-histo-visus-1',SOAL_VISUS,'Organ visus dan palpebra'],['kulit','kuis-histo-kulit-1',SOAL_KULIT,'Kulit dan aurikula']];
+const KUIS=[['saraf','kuis-histo-saraf-1',SOAL_SARAF,'Jaringan saraf'],['visus','kuis-histo-visus-1',SOAL_VISUS,'Organ visus dan palpebra'],['kulit','kuis-histo-kulit-1',SOAL_KULIT,'Kulit dan aurikula'],['tryout','kuis-histo-tryout-1',SOAL_TRYOUT,'Tryout gabungan']];
 const isi=()=>{for(const [d,k,Q,n] of KUIS){Riwayat.gambar(document.getElementById('st-'+d),k,Q,d+'/',n);
  const a=Riwayat.baca(k),z=a[a.length-1];document.querySelector(`[data-k="${k}"]`).lastChild.textContent=z?` ${a.length} percobaan, terakhir salah ${z.salah.length} dari ${z.total}.`:' Belum pernah diselesaikan.'}};
 const buka=()=>{const T=[...document.querySelectorAll('[data-tab]')],h=location.hash.slice(1),t=T.some(x=>x.dataset.tab===h)?h:'beranda';

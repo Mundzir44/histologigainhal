@@ -15,7 +15,7 @@ const Riwayat={
   // dir = folder foto, nama = nama kuis (dipakai di halaman Statistik)
   gambar(el,k,Q,dir='',nama=''){
     const a=this.baca(k),tgl=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    if(!a.length){el.innerHTML=`<p class="nama">${nama}</p><h2>Belum ada percobaan</h2><p>Jawab semua ${Q.length} soal sampai selesai, lalu hasilnya muncul di sini.</p>${dir?`<div class="row"><a class="tbl go" href="${dir}">Kerjakan kuis</a></div>`:''}`;return}
+    if(!a.length){el.innerHTML=`<p class="nama">${nama}</p><h2>Belum ada percobaan</h2><p>Jawab semua ${Q.paket||Q.length} soal sampai selesai, lalu hasilnya muncul di sini.</p>${dir?`<div class="row"><a class="tbl go" href="${dir}">Kerjakan kuis</a></div>`:''}`;return}
     const p=a[0].salah.length,z=a[a.length-1].salah.length,d=p-z,baik=Math.min(...a.map(x=>x.salah.length));
     const judul=a.length<2?`Percobaan 1: salah ${p} dari ${a[0].total} soal`:d>0?`Dari salah ${p} menjadi salah ${z}`:d<0?`Dari salah ${p} naik menjadi salah ${z}`:`Tetap salah ${z}`;
     const ket=a.length<2?(p?'Kerjakan lagi untuk melihat perubahannya.':'Semua benar pada percobaan pertama.'):`Percobaan 1 dibandingkan percobaan ${a.length}. Hasil terbaikmu: salah ${baik}.`;
