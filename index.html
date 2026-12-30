@@ -31,14 +31,15 @@ h2.j{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .tbl{min-height:48px;display:flex;align-items:center;padding:9px 18px;border:2px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}.tbl.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
 .k .to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k .to .tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}.k .to img{height:100%;min-height:240px}@media(max-width:760px){.k .to{grid-template-columns:minmax(0,1fr)}.k .to img{min-height:0;height:170px}}
+.bh{font-size:22px;margin:26px 0 12px}.bs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}.bs a{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:10px;color:inherit;text-decoration:none}.bs a:hover b{text-decoration:underline}.bs img{flex:none;width:92px;height:76px;object-fit:cover;border-radius:9px}.bs b{display:block;line-height:1.2;margin-bottom:3px}.bs small{display:block;font-size:14px;line-height:1.35}
 .f{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.f li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:22px;align-items:center;padding:16px}
 .f img,.f .kosong{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-weight:800}
 .f h3{margin:0 0 4px;font-size:21px;line-height:1.2}.f p{margin:0 0 4px}.f .row{margin:0;padding:0}
 @media(max-width:760px){.f li{grid-template-columns:96px minmax(0,1fr);gap:14px}.f img,.f .kosong{aspect-ratio:1}.f h3{font-size:18px}.f .row{grid-column:1/-1}}
-@media(max-width:600px){.tab{width:100%}.tab a{flex:1;padding:10px 6px}}
+@media(max-width:600px){.tab{width:100%;gap:2px;padding:5px}.tab a{flex:auto;padding:10px 4px;font-size:15px}}
 </style><link rel="stylesheet" href="riwayat.css?v=3"></head><body><main>
 <header class="atas"><h1>Latihan soal histologi</h1>
-<nav class="tab" aria-label="Bagian web"><a href="#beranda">Beranda</a><a href="#materi">Materi PDF</a><a href="#statistik">Statistik</a></nav></header>
+<nav class="tab" aria-label="Bagian web"><a href="#beranda">Beranda</a><a href="#bagian">Per bagian</a><a href="#materi">Materi PDF</a><a href="#statistik">Statistik</a></nav></header>
 <section data-tab="beranda"><h2 class="j">Pilih kuis</h2><p>Lihat foto mikroskopnya, jawab, lalu baca pembahasannya.</p>
 <div class="k">
 <article><img src="saraf/cbhigh.jpg" alt="Foto mikroskop cerebellum"><div><h2>Jaringan saraf</h2><p>Cerebellum, medulla spinalis, nervus perifer, ganglia, dan reseptor sensorik.</p><p data-k="kuis-histo-saraf-1"><b>15 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="saraf/">Kerjakan kuis</a></div></div></article>
@@ -47,20 +48,24 @@ h2.j{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
 </div>
 <h2 class="j" style="margin-top:34px">Tryout gabungan</h2><p>Uji semua praktikum sekaligus dalam satu paket.</p>
 <div class="k"><article class="to"><div class="tf"><img src="saraf/medspin.jpg" alt=""><img src="visus/iris.jpg" alt=""><img src="kulit/meis2.jpg" alt=""></div><div><h2>Paket tryout 30 soal</h2><p>10 soal jaringan saraf, 10 soal organ visus dan palpebra, 10 soal kulit dan aurikula. Soalnya diambil acak, dan skor muncul setelah dikumpulkan.</p><p data-k="kuis-histo-tryout-1"><b>30 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="tryout/">Mulai tryout</a></div></div></article></div></section>
+<section data-tab="bagian" hidden><h2 class="j">Latihan per bagian</h2><p>Hafalkan struktur satu sediaan dulu: pelajari letaknya, tebak lewat pilihan ganda, lalu tulis sendiri. Yang salah muncul lagi sampai benar.</p><div id="bg"></div></section>
 <section data-tab="materi" hidden><h2 class="j">Materi PDF</h2><p id="jml"></p><ul class="f" id="file"></ul></section>
 <section data-tab="statistik" hidden><h2 class="j">Statistik</h2><p>Perkembangan hasilmu setiap kali menyelesaikan kuis. Data ini hanya tersimpan di browser ini.</p>
 <section class="stat" id="st-saraf"></section><section class="stat" id="st-visus"></section><section class="stat" id="st-kulit"></section><section class="stat" id="st-tryout"></section></section>
 </main>
-<script src="riwayat.js?v=6"></script><script src="saraf/soal.js?v=3"></script><script src="visus/soal.js?v=4"></script><script src="kulit/soal.js?v=3"></script><script src="tryout/soal.js?v=6"></script><script src="materi/daftar.js?v=4"></script><script>
+<script src="riwayat.js?v=6"></script><script src="saraf/soal.js?v=3"></script><script src="visus/soal.js?v=4"></script><script src="kulit/soal.js?v=3"></script><script src="tryout/soal.js?v=6"></script><script src="bagian/data.js?v=7"></script><script src="materi/daftar.js?v=4"></script><script>
 {
 const KUIS=[['saraf','kuis-histo-saraf-1',SOAL_SARAF,'Jaringan saraf'],['visus','kuis-histo-visus-1',SOAL_VISUS,'Organ visus dan palpebra'],['kulit','kuis-histo-kulit-1',SOAL_KULIT,'Kulit dan aurikula'],['tryout','kuis-histo-tryout-1',SOAL_TRYOUT,'Tryout gabungan']];
 const isi=()=>{for(const [d,k,Q,n] of KUIS){Riwayat.gambar(document.getElementById('st-'+d),k,Q,d+'/',n);
  const a=Riwayat.baca(k),z=a[a.length-1];document.querySelector(`[data-k="${k}"]`).lastChild.textContent=z?` ${a.length} percobaan, terakhir salah ${z.salah.length} dari ${z.total}.`:' Belum pernah diselesaikan.'}};
+const bagian=()=>{let s={};try{s=JSON.parse(localStorage.getItem('kuis-histo-bagian-1'))||{}}catch(e){}
+ const teks=(b,m,n)=>{const x=s[b.id]?.[m];return x?`<small>${n}: ${x.ok}/${x.n} langsung benar</small>`:''};
+ document.getElementById('bg').innerHTML=[['saraf','Jaringan saraf'],['visus','Organ visus dan palpebra'],['kulit','Kulit dan aurikula']].map(([p,n])=>`<h3 class="bh">${n}</h3><div class="bs">${BAGIAN.filter(b=>b.p===p).map(b=>`<a href="bagian/#${b.id}"><img src="${p}/${b.isi[0][0]}.jpg" alt="" loading="lazy"><span><b>${b.nama}</b><small>${b.isi.length} struktur</small>${teks(b,'pg','Pilihan ganda')}${teks(b,'isi','Isian')}</span></a>`).join('')}</div>`).join('')};
 const buka=()=>{const T=[...document.querySelectorAll('[data-tab]')],h=location.hash.slice(1),t=T.some(x=>x.dataset.tab===h)?h:'beranda';
  T.forEach(x=>x.hidden=x.dataset.tab!==t);document.querySelectorAll('.tab a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 document.getElementById('jml').textContent=`${MATERI.length} file. Buka langsung di browser atau unduh.`;
 document.getElementById('file').innerHTML=MATERI.map(m=>`<li>${m.gambar?`<img src="materi/${m.gambar}" alt="">`:'<span class="kosong">PDF</span>'}<div><h3>${m.judul}</h3><p>${m.ket||''}</p><p><b>${[m.halaman&&m.halaman+' halaman',m.ukuran].filter(Boolean).join(', ')}</b></p></div><div class="row"><a class="tbl go" href="materi/${m.file}" target="_blank" rel="noopener">Buka</a><a class="tbl" href="materi/${m.file}" download>Unduh</a></div></li>`).join('');
 Riwayat.tombolHapus(document.querySelector('[data-tab=statistik]'),b=>b.dataset.kunci,isi);
-addEventListener('hashchange',buka);addEventListener('pageshow',isi);isi();buka();
+addEventListener('hashchange',buka);addEventListener('pageshow',()=>{isi();bagian()});isi();bagian();buka();
 }
 </script></body></html>
