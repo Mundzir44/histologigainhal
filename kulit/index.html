@@ -18,7 +18,7 @@ button{cursor:pointer;border:2px solid var(--line);background:var(--card);paddin
 button.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../riwayat.css?v=3"></head><body><main>
 <style>
 header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
 #nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-bottom:16px}
@@ -28,15 +28,7 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 #nav small{display:block;font-size:13px;line-height:1}
 @media(max-width:820px){#nav{display:flex;overflow-x:auto;padding:4px 4px 8px}#nav button{flex:none;width:46px}}
 </style>
-<style>
-.alat{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px}.alat a{color:inherit;font-weight:600;padding:10px 0}.alat button{margin-inline-start:auto}
-#stat,#revs{background:var(--card);border-radius:18px;padding:26px;margin-top:18px}#stat h2{margin-bottom:6px}#stat h3,#revs h2{font-size:19px;margin:22px 0 10px}#revs h2{margin:0}#stat small{display:block;font-size:14px;line-height:1.35}
-.bar{list-style:none;margin:0;padding:0}.bar li{display:grid;grid-template-columns:210px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:9px 0}
-.bar .t{border-inline-start:2px solid var(--line);height:22px}.bar i{display:block;height:100%;background:var(--pink);border-radius:0 4px 4px 0}
-.sering{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 20px}.sering li{display:flex;gap:12px;align-items:center}.sering img{flex:none;width:84px;height:66px;object-fit:cover;border-radius:8px}
-@media(max-width:600px){#stat,#revs{padding:20px 16px}.bar li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.bar .t{grid-area:2/1/3/3;height:16px}}
-</style>
-<div class="alat"><a href="../">← Semua kuis</a><a href="../materi/kulit-dan-aurikula.pdf" target="_blank" rel="noopener">Materi (PDF)</a><button type="button" id="lihat">Statistik</button></div>
+<p style="margin:0 0 8px"><a href="../" style="color:inherit;font-weight:600;display:inline-block;padding:10px 0">← Beranda</a></p>
 <header><h1>Kuis histologi kulit dan aurikula</h1><b id="score" aria-live="polite"></b></header>
 <nav id="nav" aria-label="Nomor soal"></nav>
 <style>
@@ -66,76 +58,11 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 #rev button{padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column}#rev img{width:100%;height:120px;object-fit:cover;display:block}#rev span{padding:10px 12px;font-weight:400}#rev b{display:block}
 </style>
 <section id="end" hidden><div class="big" id="big"></div><h2 id="msg"></h2><div class="row"><button class="go" id="again">Ulangi yang salah</button><button id="mix">Mulai lagi, soal diacak</button><button id="reset">Mulai dari awal</button></div></section>
-<section id="stat" hidden></section>
+<section id="stat" class="stat" hidden></section>
 <section id="revs" hidden><h2>Semua soal</h2><div id="rev"></div></section>
-</main><script src="../riwayat.js"></script><script>
+</main><script src="../riwayat.js?v=3"></script><script src="soal.js?v=3"></script><script>
 {
-// i: gambar. a: [x ujung, y ujung, arah pangkal dalam derajat]. r: [x1,y1,x2,y2] rentang. Koordinat dalam persen gambar.
-// k: jawaban isian yang diterima, harus utuh. o: pilihan, yang pertama selalu benar (posisinya diatur skrip).
-const Q=[
-{i:'auv',q:'Apa nama sediaan ini beserta pewarnaannya?',k:['aurikula verhoeff','aurikula pewarnaan verhoeff','aurikel verhoeff'],s:'Aurikula, Verhoeff',e:'Pada pewarnaan Verhoeff, kartilago elastik aurikula tampak kehitaman. Pada pewarnaan HE, kartilago yang sama tampak merah.'},
-{i:'auv',a:[44.6,69.9,45],q:'Apakah yang ditunjuk panah?',o:['Kartilago elastik','Kartilago hialin','Perikondrium','Folikel rambut'],e:'Aurikula disusun oleh tulang rawan elastik. Kondrosit tampak di dalam lakuna.'},
-{i:'auv',a:[73,35.8,40],q:'Lapisan pembungkus kartilago ini disebut apa?',k:['perikondrium'],s:'Perikondrium',e:'Perikondrium membungkus kartilago. Sisi luarnya berisi fibroblas dan sisi dalamnya berisi kondroblas.'},
-{i:'auh',q:'Sediaan apakah ini?',o:['Aurikula, HE','Aurikula, Verhoeff','Kulit telapak, HE','Kulit tipis penampang membujur'],e:'Lempeng tulang rawan di tengah tampak merah pada HE, dan kedua sisinya ditutup kulit tipis.'},
-{i:'auh',a:[20,32.8,-90],q:'Apakah yang ditunjuk panah?',o:['Pembuluh darah','Folikel rambut','Kelenjar sebasea','Kartilago elastik'],e:'Pembuluh darah tampak sebagai lumen berdinding tipis di dalam jaringan ikat dermis.'},
-{i:'auh',a:[91.9,42.1,110],q:'Pada sediaan aurikula ini, apakah yang ditunjuk panah?',o:['Folikel rambut','Perikondrium','Kartilago elastik','Pembuluh darah'],e:'Folikel rambut dapat ditemukan di dermis pada beberapa bagian kulit aurikula. Soal ini mirip contoh nomor 4 di slide.'},
-{i:'auh',a:[72.1,92.7,-45],q:'Panah menunjuk perikondrium. Sel apa yang ada di sisi luarnya?',o:['Fibroblas','Kondroblas','Kondrosit','Sel isogen'],e:'Di perikondrium, fibroblas ada di sebelah luar dan kondroblas di permukaan dalam. Kondrosit berada di lakuna dan dapat berkelompok sebagai kelompok isogen.'},
-{i:'telapak',q:'Sediaan apakah ini?',k:['kulit telapak','kulit tebal','kulit telapak tangan','kulit telapak kaki'],s:'Kulit telapak',e:'Stratum korneumnya sangat tebal, glandula sudorifera ada di dermis bagian profunda, dan tidak ada folikel rambut.'},
-{i:'telapak',r:[84,1,83.5,20],q:'Lapisan apa yang ditandai panah dua arah?',o:['Epidermis','Dermis','Hipodermis','Papilla dermis'],e:'Epidermis adalah epitel squamous kompleks berkeratin di bagian superfisial.'},
-{i:'telapak',r:[80,69,79,99],q:'Lapisan apa yang ditandai panah dua arah?',k:['hipodermis','subkutan','subkutis','jaringan subkutan','lapisan subkutan','tela subkutanea'],s:'Hipodermis',e:'Lapisan di bawah dermis ini berupa jaringan ikat longgar yang dapat mengandung sel lemak, yaitu panikulus adiposus.'},
-{i:'telapak',a:[47.4,52.2,120],q:'Apakah yang ditunjuk panah?',o:['Glandula sudorifera','Glandula sebasea','Korpuskulum Vater Pacini','Folikel rambut'],e:'Glandula sudorifera (kelenjar keringat) terpotong menggerombol di dermis bagian profunda.'},
-{i:'telapak',a:[76.4,26.3,150],q:'Apakah yang ditunjuk panah? Tulis nama lengkapnya.',k:['duktus glandula sudorifera','duktus kelenjar sudorifera','saluran kelenjar sudorifera','duktus kelenjar keringat','saluran kelenjar keringat'],s:'Duktus glandula sudorifera',e:'Duktus ini menyalurkan keringat dan bermuara di epidermis.'},
-{i:'telapak',a:[73.3,66.2,120],q:'Apakah yang ditunjuk panah?',k:['pembuluh darah'],s:'Pembuluh darah',e:'Dermis tersusun atas jaringan ikat yang mengandung banyak pembuluh darah.'},
-{i:'tebal',q:'Sediaan apakah ini?',o:['Epidermis kulit tebal','Epidermis kulit tipis','Korpuskulum Meissner','Aurikula, HE'],e:'Stratum korneumnya tebal dan merah menyala, dan kelima lapisan epidermis lengkap, termasuk stratum lusidum.'},
-{i:'tebal',a:[72,8,180],q:'Lapisan apa yang ditunjuk panah?',k:['stratum korneum'],s:'Stratum korneum',e:'Lapisan tanduk ini berisi sel epitel mati yang sudah kehilangan inti.'},
-{i:'tebal',a:[61.1,14,-35],q:'Lapisan tipis jernih atau merah cerah tepat di atas stratum granulosum ini disebut apa?',o:['Stratum lusidum','Stratum korneum','Stratum spinosum','Stratum basale'],e:'Stratum lusidum hanya ditemukan pada kulit tebal.'},
-{i:'tebal',a:[66.5,18.5,-30],q:'Lapisan apa yang ditunjuk panah?',k:['stratum granulosum'],s:'Stratum granulosum',e:'Tersusun atas 2 sampai 3 lapis sel skuamus yang mengandung granula keratohialin berwarna violet.'},
-{i:'tebal',a:[66,43.6,0],q:'Lapisan apa yang ditunjuk panah?',o:['Stratum spinosum','Stratum granulosum','Stratum basale','Stratum lusidum'],e:'Sel-selnya kuboid atau poligonal, agak berjauhan, dan mempunyai tonjolan (spina).'},
-{i:'tebal',a:[67.1,56.9,0],q:'Lapisan epidermis paling bawah ini disebut apa?',k:['stratum basale','stratum germinativum','stratum silindrikum'],s:'Stratum basale',e:'Selapis sel kolumner yang aktif membelah untuk mengganti sel di atasnya. Nama lainnya stratum germinativum atau stratum silindricum.'},
-{i:'tebal',a:[55.3,71.2,0],q:'Tonjolan jaringan ikat ke dalam epidermis ini disebut apa?',o:['Papilla dermis','Papilla epidermis (rete ridge)','Hipodermis','Selubung jaringan ikat'],e:'Papilla dermis adalah dermis yang menjorok ke epidermis. Papilla epidermis (rete ridge) adalah kebalikannya.'},
-{i:'kepala',q:'Sediaan apakah ini?',o:['Kulit kepala sejajar permukaan','Kulit tipis penampang membujur','Kulit telapak','Aurikula, HE'],e:'Rambut dan folikelnya terpotong melintang sehingga tampak bulat, dikelilingi jaringan ikat dan kelenjar sebasea.'},
-{i:'kepala',a:[25.6,42.5,30],q:'Kelenjar apa yang ditunjuk panah?',k:['kelenjar sebasea','glandula sebasea','kelenjar minyak'],s:'Kelenjar sebasea',e:'Sel-selnya pucat dan terletak dekat folikel rambut. Hasilnya sebum, yang melembapkan kulit dan rambut.'},
-{i:'kepala',a:[38.5,86,25],q:'Apakah yang ditunjuk panah?',o:['Selubung akar rambut','Kelenjar sebasea','Medulla rambut','M. erector pili'],e:'Selubung akar rambut mengelilingi batang rambut di dalam folikel.'},
-{i:'kepala',a:[33,83,-130],q:'Apakah yang ditunjuk panah, di bagian tengah folikel?',k:['rambut','batang rambut','pili'],s:'Rambut',e:'Potongan melintang rambut tampak di tengah, dikelilingi selubung akar rambut.'},
-{i:'pili',q:'Sediaan apakah ini?',k:['rambut','pili','rambut pili','folikel rambut'],s:'Rambut (pili)',e:'Pada 400X, satu rambut terpotong melintang dan seluruh lapisan selubungnya terlihat.'},
-{i:'pili',a:[64.9,14.2,-170],q:'Apakah bagian folikel rambut yang ditunjuk panah?',o:['Selubung jaringan ikat','Membran kaca','Selubung akar luar','Selubung akar dalam'],e:'Ini lapisan terluar folikel rambut. Soal ini mirip contoh nomor 5 di slide.'},
-{i:'pili',a:[49,25.9,-170],q:'Lapisan tipis tanpa sel ini disebut apa?',k:['membran kaca','glassy membrane','membran vitrea'],s:'Membran kaca (glassy membrane)',e:'Letaknya di antara selubung jaringan ikat dan selubung akar luar.'},
-{i:'pili',a:[79.6,50.4,25],q:'Apakah bagian folikel rambut yang ditunjuk panah?',o:['Selubung akar luar','Selubung akar dalam','Korteks','Membran kaca'],e:'Lapisan ini paling tebal dan tersusun atas banyak lapis sel.'},
-{i:'pili',a:[68.6,65.7,35],q:'Apakah bagian folikel rambut yang ditunjuk panah?',k:['selubung akar dalam','selubung akar rambut dalam'],s:'Selubung akar dalam',e:'Letaknya di antara selubung akar luar dan kutikula rambut.'},
-{i:'pili',a:[71.8,41.2,-45],q:'Lapisan pelindung terluar rambut ini disebut apa?',o:['Kutikula','Korteks','Medulla','Membran kaca'],e:'Kutikula tersusun atas sel keratin mati yang tumpang tindih seperti sisik.'},
-{i:'pili',a:[62,45,180],q:'Bagian rambut yang mengandung granula pigmen ini disebut apa?',k:['korteks','korteks pili','korteks rambut'],s:'Korteks',e:'Korteks ada di antara kutikula dan medulla.'},
-{i:'pili',a:[64.6,51.3,180],q:'Bagian paling tengah dari rambut ini disebut apa?',o:['Medulla','Korteks','Kutikula','Selubung akar dalam'],e:'Urutan dari tengah ke luar: medulla, korteks, kutikula, selubung akar dalam, selubung akar luar, membran kaca, selubung jaringan ikat.'},
-{i:'tipis100',q:'Sediaan apakah ini?',o:['Kulit tipis penampang membujur','Kulit telapak','Kulit kepala sejajar permukaan','Epidermis kulit tebal'],e:'Epidermisnya sangat tipis dengan sedikit penandukan, dan folikel rambut terpotong memanjang.'},
-{i:'tipis100',a:[54.3,51.5,25],q:'Apakah yang ditunjuk panah?',o:['M. erector pili','Kelenjar sebasea','Kelenjar sudorifera','Akar rambut'],e:'Otot polos ini terpotong memanjang. Kontraksinya menegakkan rambut (merinding). Soal ini mirip contoh nomor 2 di slide.'},
-{i:'tipis100',a:[13,62,130],q:'Kelenjar apa yang ditunjuk panah?',k:['kelenjar sudorifera','glandula sudorifera','kelenjar keringat'],s:'Kelenjar sudorifera',e:'Terpotong menggerombol, dengan sel kuboid atau kolumner berwarna pucat kemerahan.'},
-{i:'tipis100',a:[40.3,11,-10],q:'Lapisan apa yang ditunjuk panah?',k:['epidermis'],s:'Epidermis',e:'Pada kulit tipis, epidermis sangat tipis dan tidak memiliki stratum lusidum.'},
-{i:'tipis400',q:'Sediaan apakah ini? Tulis jenis kulit dan arah potongannya.',k:['kulit tipis penampang membujur','kulit tipis membujur','kulit tipis potongan membujur'],s:'Kulit tipis penampang membujur',e:'Folikel rambut terpotong memanjang, dengan kelenjar sebasea dan m. erector pili di dekatnya.'},
-{i:'tipis400',a:[73.5,63,30],q:'Apakah yang ditunjuk panah?',o:['Kelenjar sebasea','Kelenjar sudorifera','Folikel rambut','Pembuluh darah'],e:'Sel-selnya pucat dan letaknya menempel dekat folikel rambut.'},
-{i:'tipis400',a:[48.3,59.3,-90],q:'Apakah yang ditunjuk panah?',k:['folikel rambut'],s:'Folikel rambut',e:'Folikel rambut tampak memanjang dan berisi rambut di dalamnya.'},
-{i:'tipis400',a:[36,81.2,25],q:'Struktur di dalam folikel yang ditunjuk panah adalah apa?',o:['Rambut','M. erector pili','Kelenjar sebasea','Duktus glandula sudorifera'],e:'Batang rambut berada di dalam folikel dan tampak kecokelatan sampai kehijauan pada foto ini.'},
-{i:'tipis400',a:[83.7,84.7,-120],q:'Otot apa yang ditunjuk panah? Tulis nama lengkapnya.',k:['m erector pili','muskulus erector pili','otot erector pili','m arrector pili','muskulus arrector pili','otot arrector pili','muskulus arrector pilorum','m arrector pilorum'],s:'M. erector pili',e:'Otot polos ini terpotong memanjang. Kontraksinya membuat rambut berdiri.'},
-{i:'etipis',q:'Sediaan apakah ini?',k:['epidermis kulit tipis'],s:'Epidermis kulit tipis',e:'Penandukannya sedikit, tidak ada stratum lusidum, dan papilla dermisnya tidak terlalu menonjol.'},
-{i:'etipis',q:'Benar atau salah: sediaan ini memiliki stratum lusidum.',o:['Salah','Benar'],tf:1,e:'Kulit tipis tidak memiliki stratum lusidum. Topiknya sama dengan contoh nomor 3 di slide.'},
-{i:'etipis',a:[41.9,44.4,-15],q:'Lapisan apa yang ditunjuk panah?',o:['Stratum korneum','Stratum granulosum','Stratum spinosum','Stratum lusidum'],e:'Stratum korneum kulit tipis hanya berupa lapisan tanduk tipis di permukaan.'},
-{i:'etipis',a:[55,48.7,-25],q:'Lapisan apa yang ditunjuk panah, tepat di bawah stratum korneum?',k:['stratum granulosum'],s:'Stratum granulosum',e:'Pada kulit tipis, stratum granulosum langsung berada di bawah stratum korneum karena stratum lusidum tidak ada.'},
-{i:'etipis',a:[62.7,63.1,-50],q:'Lapisan apa yang ditunjuk panah?',o:['Stratum spinosum','Stratum basale','Stratum korneum','Papilla dermis'],e:'Stratum spinosum berada di antara stratum granulosum dan stratum basale.'},
-{i:'etipis',a:[76,63.3,-50],q:'Lapisan apa yang ditunjuk panah?',o:['Stratum basale','Stratum granulosum','Stratum lusidum','Stratum korneum'],e:'Lapisan ini berbatasan langsung dengan papilla dermis, dan inti selnya tampak padat.'},
-{i:'etipis',a:[81.1,79.7,25],q:'Apakah yang ditunjuk panah?',k:['papilla dermis','papila dermis'],s:'Papilla dermis',e:'Jaringan ikat dermis menjorok ke epidermis, tetapi tidak semenonjol pada kulit tebal.'},
-{i:'meis1',a:[58.4,64.5,25],q:'Reseptor apa yang ditunjuk panah? Tulis nama lengkapnya.',k:['korpuskulum meissner','korpuskel meissner','badan meissner'],s:'Korpuskulum Meissner',e:'Bentuknya lonjong dan terletak di papilla dermis.'},
-{i:'meis1',q:'Benar atau salah: badan Meissner terletak di papilla dermis, yaitu bagian dermis yang menonjol ke dalam epidermis.',o:['Benar','Salah'],tf:1,e:'Benar. Topiknya sama dengan contoh nomor 1 di slide.'},
-{i:'meis1',r:[70,15,41.5,47],q:'Lapisan apa yang ditandai panah dua arah?',o:['Epidermis','Dermis','Hipodermis','Perikondrium'],e:'Epidermis tampak padat dan berlapis-lapis. Dermis di bawahnya berupa jaringan ikat longgar.'},
-{i:'meis2',q:'Sediaan apakah ini?',o:['Korpuskulum Meissner','Korpuskulum Vater Pacini','Kelenjar sebasea','Rambut (pili)'],e:'Struktur lonjong dengan lapisan spiral konsentrik ini dikelilingi epidermis dan dermis.'},
-{i:'meis2',a:[55.9,62.2,25],q:'Pembungkus struktur ini disebut apa?',k:['kapsula','kapsul'],s:'Kapsula',e:'Kapsula membungkus korpuskulum Meissner di bagian luar.'},
-{i:'meis2',q:'Apa fungsi reseptor pada sediaan ini?',o:['Menerima rabaan atau sentuhan halus','Menerima tekanan dalam dan getaran','Menghasilkan sebum','Menegakkan rambut'],e:'Korpuskulum Meissner adalah reseptor rabaan dan diskriminasi. Tekanan dalam dan getaran diterima korpuskulum Vater Pacini.'},
-{i:'vp1',q:'Struktur konsentris pada sediaan ini adalah reseptor apa? Tulis nama lengkapnya.',k:['korpuskulum vater pacini','badan vater pacini','korpuskel vater pacini','korpuskulum pacini','korpuskel pacini','badan pacini'],s:'Korpuskulum Vater Pacini',e:'Terletak di dermis bagian profunda (hipodermis), di sekitar jaringan ikat longgar dan sel lemak.'},
-{i:'vp1',a:[70.9,49.6,25],q:'Apakah yang ditunjuk panah?',o:['Pembuluh darah','Kapsula','Akson','Lemak'],e:'Pembuluh darah tampak di samping korpuskulum Vater Pacini.'},
-{i:'vp1',a:[75.1,73.6,25],q:'Jaringan apa yang ditunjuk panah?',k:['lemak','jaringan lemak','sel lemak','jaringan adiposa','adiposa','panikulus adiposus'],s:'Lemak',e:'Sel-sel lemak ada di jaringan ikat longgar di sekitar korpuskulum Vater Pacini.'},
-{i:'vp4',q:'Sediaan apakah ini?',o:['Korpuskulum Vater Pacini','Korpuskulum Meissner','Rambut (pili)','Aurikula, Verhoeff'],e:'Lamela konsentrisnya tampak seperti irisan bawang merah.'},
-{i:'vp4',a:[76,46.1,25],q:'Lapisan apa yang ditunjuk panah?',k:['lamela eksterna'],s:'Lamella eksterna',e:'Lamella eksterna adalah lamela konsentris bagian luar, dengan jarak antarlapis yang lebih renggang.'},
-{i:'vp4',a:[56.8,61.2,25],q:'Lapisan apa yang ditunjuk panah?',o:['Lamella interna','Lamella eksterna','Kapsula','Akson'],e:'Lamella interna adalah lamela yang lebih rapat dan langsung mengelilingi akson.'},
-{i:'vp4',a:[49.2,68.3,35],q:'Struktur di bagian paling tengah ini disebut apa?',k:['akson','serat saraf','ujung saraf','akhiran saraf','akhiran serat saraf'],s:'Akson',e:'Akhiran serat saraf ini diliputi lamella interna dan eksterna.'},
-{i:'vp4',a:[79.2,78,25],q:'Apakah yang ditunjuk panah?',o:['Kapsula','Lamella interna','Lamella eksterna','Pembuluh darah'],e:'Kapsula membungkus seluruh korpuskulum dari luar.'}];
-Q.forEach((q,i)=>{if(!q.o)return;q.s=q.o[0];if(q.tf)q.o=['Benar','Salah'];else{const o=q.o.slice(1);o.splice([2,0,3,1,0,2,1,3][i%8],0,q.s);q.o=o}});
+const Q=SOAL_KULIT;
 const $=i=>document.getElementById(i),KEY='kuis-histo-kulit-1';
 const urut=()=>Q.map((_,i)=>i),acak=()=>{const a=urut();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // n: posisi dalam urutan P; A dan D memakai indeks soal di Q
@@ -157,14 +84,13 @@ const arrow=(a,h)=>{const x=a[0],y=a[1]*h/100,t=a[2]*Math.PI/180,P=(d,s)=>`${x+d
 return svg(h,[[0,0],[5,-2.7],[4.4,-.9],[17,-.9],[17,.9],[4.4,.9],[5,2.7]].map(p=>P(...p)).join(' '))};
 const nav=()=>{$('nav').innerHTML=S.P.map((k,i)=>{const r=S.A[k];return `<button data-i="${i}" class="${r?r.ok?'r':'w':''}" ${!S.end&&i===S.n?'aria-current="true"':''} aria-label="Soal ${i+1}${r?r.ok?', benar':', salah':''}">${i+1}${r?`<small>${r.ok?'✓':'✕'}</small>`:''}</button>`}).join('');const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-$('nav').clientWidth/2+23;
 const n=Object.keys(S.A).length;$('score').textContent=n?`${good()} benar dari ${n} dijawab`:`${Q.length} soal`};
-let stat=false;
 function draw(focus){
  nav();
  // run = percobaan yang sedang berjalan; dicatat begitu semua soal terjawab
  S.run??={id:Date.now(),n:Q.length};
  if(Object.keys(S.A).length===Q.length)Riwayat.catat(KEY,S.run,Q.length,Q.map((_,i)=>i).filter(i=>!S.A[i].ok));
- $('quiz').hidden=S.end||stat;$('end').hidden=$('revs').hidden=!S.end||stat;$('stat').hidden=!S.end&&!stat;$('lihat').hidden=S.end;$('lihat').textContent=stat?'Kembali ke kuis':'Statistik';save();
- if(S.end||stat)Riwayat.gambar($('stat'),KEY,Q);
+ $('quiz').hidden=S.end;$('end').hidden=$('revs').hidden=$('stat').hidden=!S.end;save();
+ if(S.end)Riwayat.gambar($('stat'),KEY,Q);
  if(S.end)return finish();
  const c=S.P[S.n],q=Q[c],r=S.A[c],d=S.D[c]??'';
  $('pic').innerHTML=`<img src="${q.i}.jpg" alt="Foto mikroskop untuk soal ${S.n+1}${q.a||q.r?', satu bagian ditunjuk panah kuning':''}">`;
@@ -183,16 +109,14 @@ function draw(focus){
 function finish(){const g=good();$('big').textContent=`${g}/${Q.length}`;$('msg').textContent=g===Q.length?'Semua benar.':`${Q.length-g} soal perlu diulang.`;$('again').hidden=g===Q.length;
  $('rev').innerHTML=S.P.map((k,i)=>[Q[k],i,k]).map(([q,i,k])=>`<button data-i="${i}"><img loading="lazy" src="${q.i}.jpg" alt=""><span><b style="color:var(--${S.A[k]?.ok?'ok':'no'})">${i+1}. ${S.A[k]?.ok?'Benar':'Salah'}</b>${q.s}</span></button>`).join('')}
 const cur=()=>S.P[S.n],answer=(t,ok,p)=>{S.A[cur()]={t,ok,p};delete S.D[cur()];draw(true)};
-const open=e=>{const b=e.target.closest('[data-i]');if(b){S.n=+b.dataset.i;S.end=stat=false;draw();scrollTo(0,0)}};
+const open=e=>{const b=e.target.closest('[data-i]');if(b){S.n=+b.dataset.i;S.end=false;draw();scrollTo(0,0)}};
 $('nav').onclick=open;$('rev').onclick=open;
 $('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(b&&!S.A[cur()]){S.D[cur()]=Q[cur()].o[b.dataset.o];draw();$('opts').children[b.dataset.o].focus()}};
 $('ans').oninput=()=>{S.D[cur()]=$('ans').value;save()};
 $('ask').onsubmit=e=>{e.preventDefault();if(S.A[cur()])return;const q=Q[cur()],t=(S.D[cur()]||'').trim();if(!t){$('fb').textContent=q.o?'Pilih satu jawaban dulu.':'Tulis jawabanmu dulu.';return}const c=q.o?+(t===q.s):cek(q,t);answer(t,c===1,c===2)};
 $('skip').onclick=()=>answer('',false);
 $('fix').onclick=()=>{const r=S.A[cur()];r.m=!r.m;r.ok=r.m;draw()};
-$('lihat').onclick=()=>{stat=!stat;draw();scrollTo(0,0)};
-$('stat').onclick=e=>{const b=e.target.closest('[data-hapus]');if(!b)return;if(b.dataset.hapus==='1'){b.dataset.hapus='2';b.textContent='Yakin? Klik lagi untuk menghapus semua riwayat';return}
- Riwayat.tulis(KEY,[]);if(Object.keys(S.A).length===Q.length)S.run.hapus=true;draw()};
+Riwayat.tombolHapus($('stat'),()=>KEY,()=>draw());
 $('next').onclick=()=>{if(Object.keys(S.A).length===Q.length)S.end=true;else do S.n=(S.n+1)%Q.length;while(S.A[cur()]);draw();scrollTo(0,0)};
 $('again').onclick=()=>{S.run={id:Date.now(),n:Q.length-good()};for(const i in S.A)if(!S.A[i].ok)delete S.A[i];S.n=S.P.findIndex(i=>!S.A[i]);S.end=false;draw();scrollTo(0,0)};
 const ulang=P=>{S={n:0,A:{},D:{},end:false,P};draw();scrollTo(0,0)};$('reset').onclick=()=>ulang(urut());$('mix').onclick=()=>ulang(acak());

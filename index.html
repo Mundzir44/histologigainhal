@@ -19,18 +19,44 @@ button.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-main{padding-top:36px}h1{font-size:clamp(32px,6vw,52px);margin-bottom:10px}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:26px}
-.k article{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.atas{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:26px}
+.atas h1{font-size:clamp(26px,4vw,38px)}
+.tab{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:14px}
+.tab a{padding:10px 20px;min-height:44px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600;text-align:center}
+.tab a:hover{text-decoration:underline}.tab [aria-current]{background:var(--ink);color:var(--bg)}
+h2.j{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:20px}
+.k article,.f li{background:var(--card);border-radius:18px;overflow:hidden}.k article{display:flex;flex-direction:column}
 .k img{width:100%;height:clamp(180px,30vw,300px);object-fit:cover;display:block}.k article>div{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}.k h2{margin:0 0 6px}.k p{margin-bottom:10px}
-.k .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}.k .b a{min-height:48px;display:flex;align-items:center;padding:9px 18px;border:2px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}.k .b .go{background:var(--pink);border-color:var(--pink);color:var(--on)}
-</style></head><body><main>
-<h1>Latihan soal histologi</h1>
-<p>Lihat foto mikroskopnya, jawab, lalu baca pembahasannya.</p>
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.tbl{min-height:48px;display:flex;align-items:center;padding:9px 18px;border:2px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}.tbl.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
+.f{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.f li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:22px;align-items:center;padding:16px}
+.f img,.f .kosong{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-weight:800}
+.f h3{margin:0 0 4px;font-size:21px;line-height:1.2}.f p{margin:0 0 4px}.f .row{margin:0;padding:0}
+@media(max-width:760px){.f li{grid-template-columns:96px minmax(0,1fr);gap:14px}.f img,.f .kosong{aspect-ratio:1}.f h3{font-size:18px}.f .row{grid-column:1/-1}}
+@media(max-width:600px){.tab{width:100%}.tab a{flex:1;padding:10px 6px}}
+</style><link rel="stylesheet" href="riwayat.css?v=3"></head><body><main>
+<header class="atas"><h1>Latihan soal histologi</h1>
+<nav class="tab" aria-label="Bagian web"><a href="#beranda">Beranda</a><a href="#materi">Materi PDF</a><a href="#statistik">Statistik</a></nav></header>
+<section data-tab="beranda"><h2 class="j">Pilih kuis</h2><p>Lihat foto mikroskopnya, jawab, lalu baca pembahasannya.</p>
 <div class="k">
-<article><img src="saraf/cbhigh.jpg" alt="Foto mikroskop cerebellum"><div><h2>Jaringan saraf</h2><p>Cerebellum, medulla spinalis, nervus perifer, ganglia, dan reseptor sensorik.</p><p data-k="kuis-histo-saraf-1"><b>15 soal.</b> Belum pernah diselesaikan.</p><div class="b"><a class="go" href="saraf/">Kerjakan kuis</a><a href="materi/jaringan-saraf.pdf" target="_blank" rel="noopener">Materi (PDF, 23 halaman)</a></div></div></article>
-<article><img src="kulit/pili.jpg" alt="Foto mikroskop potongan melintang rambut"><div><h2>Kulit dan aurikula</h2><p>Aurikula, kulit tebal dan tipis, rambut, korpuskulum Meissner, dan Vater Pacini.</p><p data-k="kuis-histo-kulit-1"><b>62 soal.</b> Belum pernah diselesaikan.</p><div class="b"><a class="go" href="kulit/">Kerjakan kuis</a><a href="materi/kulit-dan-aurikula.pdf" target="_blank" rel="noopener">Materi (PDF, 41 halaman)</a></div></div></article>
-</div></main>
-<script src="riwayat.js"></script><script>
-for(const p of document.querySelectorAll('[data-k]')){const a=Riwayat.baca(p.dataset.k),z=a[a.length-1];if(z)p.lastChild.textContent=` ${a.length} percobaan, terakhir salah ${z.salah.length} dari ${z.total}.`}
+<article><img src="saraf/cbhigh.jpg" alt="Foto mikroskop cerebellum"><div><h2>Jaringan saraf</h2><p>Cerebellum, medulla spinalis, nervus perifer, ganglia, dan reseptor sensorik.</p><p data-k="kuis-histo-saraf-1"><b>15 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="saraf/">Kerjakan kuis</a></div></div></article>
+<article><img src="kulit/pili.jpg" alt="Foto mikroskop potongan melintang rambut"><div><h2>Kulit dan aurikula</h2><p>Aurikula, kulit tebal dan tipis, rambut, korpuskulum Meissner, dan Vater Pacini.</p><p data-k="kuis-histo-kulit-1"><b>62 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="kulit/">Kerjakan kuis</a></div></div></article>
+</div></section>
+<section data-tab="materi" hidden><h2 class="j">Materi PDF</h2><p id="jml"></p><ul class="f" id="file"></ul></section>
+<section data-tab="statistik" hidden><h2 class="j">Statistik</h2><p>Perkembangan hasilmu setiap kali menyelesaikan kuis. Data ini hanya tersimpan di browser ini.</p>
+<section class="stat" id="st-saraf"></section><section class="stat" id="st-kulit"></section></section>
+</main>
+<script src="riwayat.js?v=3"></script><script src="saraf/soal.js?v=3"></script><script src="kulit/soal.js?v=3"></script><script src="materi/daftar.js?v=3"></script><script>
+{
+const KUIS=[['saraf','kuis-histo-saraf-1',SOAL_SARAF,'Jaringan saraf'],['kulit','kuis-histo-kulit-1',SOAL_KULIT,'Kulit dan aurikula']];
+const isi=()=>{for(const [d,k,Q,n] of KUIS){Riwayat.gambar(document.getElementById('st-'+d),k,Q,d+'/',n);
+ const a=Riwayat.baca(k),z=a[a.length-1];document.querySelector(`[data-k="${k}"]`).lastChild.textContent=z?` ${a.length} percobaan, terakhir salah ${z.salah.length} dari ${z.total}.`:' Belum pernah diselesaikan.'}};
+const buka=()=>{const T=[...document.querySelectorAll('[data-tab]')],h=location.hash.slice(1),t=T.some(x=>x.dataset.tab===h)?h:'beranda';
+ T.forEach(x=>x.hidden=x.dataset.tab!==t);document.querySelectorAll('.tab a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+document.getElementById('jml').textContent=`${MATERI.length} file. Buka langsung di browser atau unduh.`;
+document.getElementById('file').innerHTML=MATERI.map(m=>`<li>${m.gambar?`<img src="materi/${m.gambar}" alt="">`:'<span class="kosong">PDF</span>'}<div><h3>${m.judul}</h3><p>${m.ket||''}</p><p><b>${[m.halaman&&m.halaman+' halaman',m.ukuran].filter(Boolean).join(', ')}</b></p></div><div class="row"><a class="tbl go" href="materi/${m.file}" target="_blank" rel="noopener">Buka</a><a class="tbl" href="materi/${m.file}" download>Unduh</a></div></li>`).join('');
+Riwayat.tombolHapus(document.querySelector('[data-tab=statistik]'),b=>b.dataset.kunci,isi);
+addEventListener('hashchange',buka);addEventListener('pageshow',isi);isi();buka();
+}
 </script></body></html>
