@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Latihan soal histologi</title>
-<meta name="description" content="Kuis interaktif identifikasi sediaan histologi: jaringan saraf, kulit, dan aurikula.">
+<meta name="description" content="Kuis interaktif identifikasi sediaan histologi: jaringan saraf, organ visus, palpebra, kulit, dan aurikula.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#b9f3da,#1c1029);--ink:light-dark(#34124f,#f6eaf6);--card:light-dark(#fff,#2d1b40);--pink:light-dark(#c91d68,#ff7db1);--on:light-dark(#fff,#2a0a1a);--line:light-dark(#8a6fa3,#8570a0);--ok:light-dark(#0b6b4a,#7ff0c0);--no:light-dark(#b3131f,#ff9c96)}
@@ -41,15 +41,16 @@ h2.j{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
 <section data-tab="beranda"><h2 class="j">Pilih kuis</h2><p>Lihat foto mikroskopnya, jawab, lalu baca pembahasannya.</p>
 <div class="k">
 <article><img src="saraf/cbhigh.jpg" alt="Foto mikroskop cerebellum"><div><h2>Jaringan saraf</h2><p>Cerebellum, medulla spinalis, nervus perifer, ganglia, dan reseptor sensorik.</p><p data-k="kuis-histo-saraf-1"><b>15 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="saraf/">Kerjakan kuis</a></div></div></article>
+<article><img src="visus/sudut.jpg" alt="Foto mikroskop sudut iridokornealis"><div><h2>Organ visus dan palpebra</h2><p>Bulbus okuli, kornea, iris, retina, papilla optik, glandula lakrimalis, dan palpebra.</p><p data-k="kuis-histo-visus-1"><b>67 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="visus/">Kerjakan kuis</a></div></div></article>
 <article><img src="kulit/pili.jpg" alt="Foto mikroskop potongan melintang rambut"><div><h2>Kulit dan aurikula</h2><p>Aurikula, kulit tebal dan tipis, rambut, korpuskulum Meissner, dan Vater Pacini.</p><p data-k="kuis-histo-kulit-1"><b>62 soal.</b> Belum pernah diselesaikan.</p><div class="row"><a class="tbl go" href="kulit/">Kerjakan kuis</a></div></div></article>
 </div></section>
 <section data-tab="materi" hidden><h2 class="j">Materi PDF</h2><p id="jml"></p><ul class="f" id="file"></ul></section>
 <section data-tab="statistik" hidden><h2 class="j">Statistik</h2><p>Perkembangan hasilmu setiap kali menyelesaikan kuis. Data ini hanya tersimpan di browser ini.</p>
-<section class="stat" id="st-saraf"></section><section class="stat" id="st-kulit"></section></section>
+<section class="stat" id="st-saraf"></section><section class="stat" id="st-visus"></section><section class="stat" id="st-kulit"></section></section>
 </main>
-<script src="riwayat.js?v=3"></script><script src="saraf/soal.js?v=3"></script><script src="kulit/soal.js?v=3"></script><script src="materi/daftar.js?v=3"></script><script>
+<script src="riwayat.js?v=3"></script><script src="saraf/soal.js?v=3"></script><script src="visus/soal.js?v=4"></script><script src="kulit/soal.js?v=3"></script><script src="materi/daftar.js?v=4"></script><script>
 {
-const KUIS=[['saraf','kuis-histo-saraf-1',SOAL_SARAF,'Jaringan saraf'],['kulit','kuis-histo-kulit-1',SOAL_KULIT,'Kulit dan aurikula']];
+const KUIS=[['saraf','kuis-histo-saraf-1',SOAL_SARAF,'Jaringan saraf'],['visus','kuis-histo-visus-1',SOAL_VISUS,'Organ visus dan palpebra'],['kulit','kuis-histo-kulit-1',SOAL_KULIT,'Kulit dan aurikula']];
 const isi=()=>{for(const [d,k,Q,n] of KUIS){Riwayat.gambar(document.getElementById('st-'+d),k,Q,d+'/',n);
  const a=Riwayat.baca(k),z=a[a.length-1];document.querySelector(`[data-k="${k}"]`).lastChild.textContent=z?` ${a.length} percobaan, terakhir salah ${z.salah.length} dari ${z.total}.`:' Belum pernah diselesaikan.'}};
 const buka=()=>{const T=[...document.querySelectorAll('[data-tab]')],h=location.hash.slice(1),t=T.some(x=>x.dataset.tab===h)?h:'beranda';

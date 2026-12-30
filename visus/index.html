@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis histologi organ visus dan palpebra</title>
+<meta name="description" content="Kuis interaktif identifikasi sediaan histologi organ visus dan palpebra: bulbus okuli, kornea, iris, retina, papilla optik, glandula lakrimalis, dan palpebra.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b9f3da,#1c1029);--ink:light-dark(#34124f,#f6eaf6);--card:light-dark(#fff,#2d1b40);--pink:light-dark(#c91d68,#ff7db1);--on:light-dark(#fff,#2a0a1a);--line:light-dark(#8a6fa3,#8570a0);--ok:light-dark(#0b6b4a,#7ff0c0);--no:light-dark(#b3131f,#ff9c96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0;font-weight:800}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.18;margin:4px 0 18px;font-weight:800}
+p{margin:0 0 12px}
+button,input{font:inherit;color:inherit;min-height:48px;border-radius:10px}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600}
+button.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="../riwayat.css?v=3"></head><body><main>
+<style>
+header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+#nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-bottom:16px}
+#nav button{padding:0;min-height:44px;line-height:1.15}
+#nav [aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#nav .r:not([aria-current]){color:var(--ok);border-color:var(--ok)}#nav .w:not([aria-current]){color:var(--no);border-color:var(--no)}
+#nav small{display:block;font-size:13px;line-height:1}
+@media(max-width:820px){#nav{display:flex;overflow-x:auto;padding:4px 4px 8px}#nav button{flex:none;width:46px}}
+</style>
+<p style="margin:0 0 8px"><a href="../" style="color:inherit;font-weight:600;display:inline-block;padding:10px 0">← Beranda</a></p>
+<header><h1>Kuis histologi organ visus dan palpebra</h1><b id="score" aria-live="polite"></b></header>
+<nav id="nav" aria-label="Nomor soal"></nav>
+<style>
+#quiz{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--card);border-radius:18px;overflow:hidden}
+#fig{position:relative;margin:0;background:#120a1b;display:flex;align-items:center}
+#pic{position:relative;width:100%}#pic img,#pic svg{display:block;width:100%}#pic svg{position:absolute;inset:0;height:100%}
+#ask{padding:26px}#kind{color:var(--pink);font-weight:600;margin:0}
+#opts{display:grid;gap:9px}#opts button{text-align:start;white-space:normal}
+#opts .sel{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+#opts .r{border-color:var(--ok);color:var(--ok);box-shadow:inset 0 0 0 1px}#opts .w{border-color:var(--no);color:var(--no);box-shadow:inset 0 0 0 1px}
+#opts button:disabled{cursor:default}
+#txt label{display:block;font-weight:600;margin-bottom:6px}#ans{width:100%;border:2px solid var(--line);background:var(--bg);padding:9px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#fb{margin-top:18px}#fb h3{margin:0 0 6px;font-size:21px}#fb h3.r{color:var(--ok)}#fb h3.w{color:var(--no)}
+@media(max-width:820px){#quiz{grid-template-columns:minmax(0,1fr)}#ask{padding:18px 16px}}
+</style>
+<section id="quiz">
+<figure id="fig"><div id="pic"></div></figure>
+<form id="ask"><p id="kind"></p><h2 id="q"></h2><div id="opts"></div>
+<div id="txt"><label for="ans">Jawabanmu</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div>
+<div class="row" id="act"><button class="go">Submit jawaban</button><button type="button" id="skip">Tidak tahu</button></div>
+<div id="fb" aria-live="polite"></div>
+<div class="row" id="nx"><button type="button" id="next" class="go"></button><button type="button" id="fix"></button></div></form></section>
+<style>
+#end{background:var(--card);border-radius:18px;padding:26px}#end .big{font-size:clamp(52px,9vw,92px);line-height:1;font-weight:800;color:var(--pink)}
+#rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:22px}
+#rev button{padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column}#rev img{width:100%;height:120px;object-fit:cover;display:block}#rev span{padding:10px 12px;font-weight:400}#rev b{display:block}
+</style>
+<section id="end" hidden><div class="big" id="big"></div><h2 id="msg"></h2><div class="row"><button class="go" id="again">Ulangi yang salah</button><button id="mix">Mulai lagi, soal diacak</button><button id="reset">Mulai dari awal</button></div></section>
+<section id="stat" class="stat" hidden></section>
+<section id="revs" hidden><h2>Semua soal</h2><div id="rev"></div></section>
+</main><script src="../riwayat.js?v=3"></script><script src="soal.js?v=3"></script><script>
+{
+const Q=SOAL_VISUS;
+const $=i=>document.getElementById(i),KEY='kuis-histo-visus-1';
+const urut=()=>Q.map((_,i)=>i),acak=()=>{const a=urut();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// n: posisi dalam urutan P; A dan D memakai indeks soal di Q
+let S={n:0,A:{},D:{},end:false,P:urut()};
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/ph/g,'f').replace(/[cq]/g,'k').replace(/y/g,'i').replace(/z/g,'s').replace(/(.)\1+/g,'$1').replace(/\bh e\b/g,'he').replace(/\b(musk?ulus|muskel)\b/g,'m').split(' ').filter(w=>w&&!/^(lapisan|sediaan|preparat|adalah|ini|dengan|yang|bagian|struktur|x)$/.test(w));
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+// Tiap kata boleh salah ketik sedikit, tetapi semua kata harus ada.
+// Istilah lain yang memang ada (dermis, epidermis, hipodermis) tidak dianggap salah ketik.
+const VOK=new Set(Q.flatMap(q=>[q.s,...(q.k||[]),...(q.o||[])]).concat('dermis','bowman','superior','fovea','melintang','hialin','kondroblas','fibroblas').flatMap(norm));
+const kata=(a,b)=>a===b||!VOK.has(a)&&lev(a,b)<=(b.length>8?3:b.length>6?2:b.length>4?1:0);
+const cocok=(a,k)=>a.length===k.length&&k.every((w,i)=>kata(a[i],w))||a.join('')===k.join('');
+const cek=(q,t)=>{const a=norm(t),K=q.k.map(norm);if(K.some(k=>cocok(a,k)))return 1;return a.length&&K.some(k=>a.length<k.length&&a.every(w=>k.some(x=>kata(w,x))))?2:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const svg=(h,p)=>`<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${p}" fill="#ffe500" stroke="#120a1b" stroke-width=".6" stroke-linejoin="round"/></svg>`;
+const arrow2=(a,h)=>{const[x,y,u,v]=[a[0],a[1]*h/100,a[2],a[3]*h/100],t=Math.atan2(v-y,u-x),L=Math.hypot(u-x,v-y),P=(d,s)=>`${x+d*Math.cos(t)-s*Math.sin(t)},${y+d*Math.sin(t)+s*Math.cos(t)}`,z=Math.min(4,L*.36),b=z-.5;
+return svg(h,[[0,0],[z,-2.4],[b,-.8],[L-b,-.8],[L-z,-2.4],[L,0],[L-z,2.4],[L-b,.8],[b,.8],[z,2.4]].map(p=>P(...p)).join(' '))};
+const good=()=>Object.values(S.A).filter(x=>x.ok).length;
+const arrow=(a,h)=>{const x=a[0],y=a[1]*h/100,t=a[2]*Math.PI/180,P=(d,s)=>`${x+d*Math.cos(t)-s*Math.sin(t)},${y+d*Math.sin(t)+s*Math.cos(t)}`;
+return svg(h,[[0,0],[5,-2.7],[4.4,-.9],[17,-.9],[17,.9],[4.4,.9],[5,2.7]].map(p=>P(...p)).join(' '))};
+const nav=()=>{$('nav').innerHTML=S.P.map((k,i)=>{const r=S.A[k];return `<button data-i="${i}" class="${r?r.ok?'r':'w':''}" ${!S.end&&i===S.n?'aria-current="true"':''} aria-label="Soal ${i+1}${r?r.ok?', benar':', salah':''}">${i+1}${r?`<small>${r.ok?'✓':'✕'}</small>`:''}</button>`}).join('');const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-$('nav').clientWidth/2+23;
+const n=Object.keys(S.A).length;$('score').textContent=n?`${good()} benar dari ${n} dijawab`:`${Q.length} soal`};
+function draw(focus){
+ nav();
+ // run = percobaan yang sedang berjalan; dicatat begitu semua soal terjawab
+ S.run??={id:Date.now(),n:Q.length};
+ if(Object.keys(S.A).length===Q.length)Riwayat.catat(KEY,S.run,Q.length,Q.map((_,i)=>i).filter(i=>!S.A[i].ok));
+ $('quiz').hidden=S.end;$('end').hidden=$('revs').hidden=$('stat').hidden=!S.end;save();
+ if(S.end)Riwayat.gambar($('stat'),KEY,Q);
+ if(S.end)return finish();
+ const c=S.P[S.n],q=Q[c],r=S.A[c],d=S.D[c]??'';
+ $('pic').innerHTML=`<img src="${q.i}.jpg" alt="Foto mikroskop untuk soal ${S.n+1}${q.a||q.r?', satu bagian ditunjuk panah kuning':''}">`;
+ const im=$('pic').firstChild,put=()=>{if((q.a||q.r)&&im.isConnected&&!$('pic').querySelector('svg'))im.insertAdjacentHTML('afterend',(q.a?arrow:arrow2)(q.a||q.r,100*im.naturalHeight/im.naturalWidth))};
+ im.complete&&im.naturalWidth?put():im.onload=put;
+ $('kind').textContent=`Soal ${S.n+1}, ${q.o?'pilihan ganda':'isian singkat'}`;$('q').textContent=q.q;
+ $('txt').hidden=!!q.o;$('opts').hidden=!q.o;
+ $('opts').innerHTML=(q.o||[]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${r?r.t===o:d===o}" ${r?'disabled':''} class="${r?o===q.s?'r':o===r.t?'w':'':d===o?'sel':''}">${'ABCD'[i]}. ${o}</button>`).join('');
+ $('ans').value=q.o?'':r?r.t:d;$('ans').disabled=!!r;
+ $('act').hidden=!!r;$('nx').hidden=!r;$('fb').textContent='';
+ if(r){const h=document.createElement('h3'),p=document.createElement('p');h.className=r.ok?'r':'w';h.textContent=r.ok?'Benar':r.p?'Belum lengkap':'Belum tepat';if(!r.ok||!q.o)h.textContent+=`: ${q.s}`;p.textContent=(r.p?'Jawabanmu belum utuh, jadi dihitung salah. ':'')+q.e;$('fb').append(h,p);
+  $('next').textContent=Object.keys(S.A).length===Q.length?'Lihat skor':'Soal berikutnya';
+  $('fix').hidden=!!q.o||!r.t||r.p||(r.ok&&!r.m);$('fix').textContent=r.m?'Batalkan, jawabanku salah':'Jawabanku sebenarnya benar';
+  if(focus)$('next').focus({preventScroll:true})}
+}
+function finish(){const g=good();$('big').textContent=`${g}/${Q.length}`;$('msg').textContent=g===Q.length?'Semua benar.':`${Q.length-g} soal perlu diulang.`;$('again').hidden=g===Q.length;
+ $('rev').innerHTML=S.P.map((k,i)=>[Q[k],i,k]).map(([q,i,k])=>`<button data-i="${i}"><img loading="lazy" src="${q.i}.jpg" alt=""><span><b style="color:var(--${S.A[k]?.ok?'ok':'no'})">${i+1}. ${S.A[k]?.ok?'Benar':'Salah'}</b>${q.s}</span></button>`).join('')}
+const cur=()=>S.P[S.n],answer=(t,ok,p)=>{S.A[cur()]={t,ok,p};delete S.D[cur()];draw(true)};
+const open=e=>{const b=e.target.closest('[data-i]');if(b){S.n=+b.dataset.i;S.end=false;draw();scrollTo(0,0)}};
+$('nav').onclick=open;$('rev').onclick=open;
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(b&&!S.A[cur()]){S.D[cur()]=Q[cur()].o[b.dataset.o];draw();$('opts').children[b.dataset.o].focus()}};
+$('ans').oninput=()=>{S.D[cur()]=$('ans').value;save()};
+$('ask').onsubmit=e=>{e.preventDefault();if(S.A[cur()])return;const q=Q[cur()],t=(S.D[cur()]||'').trim();if(!t){$('fb').textContent=q.o?'Pilih satu jawaban dulu.':'Tulis jawabanmu dulu.';return}const c=q.o?+(t===q.s):cek(q,t);answer(t,c===1,c===2)};
+$('skip').onclick=()=>answer('',false);
+$('fix').onclick=()=>{const r=S.A[cur()];r.m=!r.m;r.ok=r.m;draw()};
+Riwayat.tombolHapus($('stat'),()=>KEY,()=>draw());
+$('next').onclick=()=>{if(Object.keys(S.A).length===Q.length)S.end=true;else do S.n=(S.n+1)%Q.length;while(S.A[cur()]);draw();scrollTo(0,0)};
+$('again').onclick=()=>{S.run={id:Date.now(),n:Q.length-good()};for(const i in S.A)if(!S.A[i].ok)delete S.A[i];S.n=S.P.findIndex(i=>!S.A[i]);S.end=false;draw();scrollTo(0,0)};
+const ulang=P=>{S={n:0,A:{},D:{},end:false,P};draw();scrollTo(0,0)};$('reset').onclick=()=>ulang(urut());$('mix').onclick=()=>ulang(acak());
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{try{d=d?.A?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.A&&d.D&&d.P?.length===Q.length)S=d;draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
