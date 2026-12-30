@@ -28,7 +28,15 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 #nav small{display:block;font-size:13px;line-height:1}
 @media(max-width:700px){#nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
 </style>
-<p style="margin:0 0 10px"><a href="../" style="color:inherit;font-weight:600;display:inline-block;padding:6px 0">← Semua kuis</a></p>
+<style>
+.alat{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px}.alat a{color:inherit;font-weight:600;padding:10px 0}.alat button{margin-inline-start:auto}
+#stat,#revs{background:var(--card);border-radius:18px;padding:26px;margin-top:18px}#stat h2{margin-bottom:6px}#stat h3,#revs h2{font-size:19px;margin:22px 0 10px}#revs h2{margin:0}#stat small{display:block;font-size:14px;line-height:1.35}
+.bar{list-style:none;margin:0;padding:0}.bar li{display:grid;grid-template-columns:210px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:9px 0}
+.bar .t{border-inline-start:2px solid var(--line);height:22px}.bar i{display:block;height:100%;background:var(--pink);border-radius:0 4px 4px 0}
+.sering{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 20px}.sering li{display:flex;gap:12px;align-items:center}.sering img{flex:none;width:84px;height:66px;object-fit:cover;border-radius:8px}
+@media(max-width:600px){#stat,#revs{padding:20px 16px}.bar li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.bar .t{grid-area:2/1/3/3;height:16px}}
+</style>
+<div class="alat"><a href="../">← Semua kuis</a><a href="../materi/jaringan-saraf.pdf" target="_blank" rel="noopener">Materi (PDF)</a><button type="button" id="lihat">Statistik</button></div>
 <header><h1>Kuis histologi jaringan saraf</h1><b id="score" aria-live="polite"></b></header>
 <nav id="nav" aria-label="Nomor soal"></nav>
 <style>
@@ -57,8 +65,10 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 #rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:22px}
 #rev button{padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column}#rev img{width:100%;height:120px;object-fit:cover;display:block}#rev span{padding:10px 12px;font-weight:400}#rev b{display:block}
 </style>
-<section id="end" hidden><div class="big" id="big"></div><h2 id="msg"></h2><div class="row"><button class="go" id="again">Ulangi yang salah</button><button id="reset">Mulai dari awal</button></div><div id="rev"></div></section>
-</main><script>
+<section id="end" hidden><div class="big" id="big"></div><h2 id="msg"></h2><div class="row"><button class="go" id="again">Ulangi yang salah</button><button id="reset">Mulai dari awal</button></div></section>
+<section id="stat" hidden></section>
+<section id="revs" hidden><h2>Semua soal</h2><div id="rev"></div></section>
+</main><script src="../riwayat.js"></script><script>
 {
 // a: [ujung x, ujung y, pangkal x, pangkal y] dalam persen gambar
 const Q=[
@@ -88,8 +98,14 @@ const arrow=(a,h)=>{const[x,y,u,v]=[a[0],a[1]*h/100,a[2],a[3]*h/100],t=Math.atan
 return `<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${P(0,0)} ${P(5,-2.7)} ${P(4.4,-.9)} ${P(L,-.9)} ${P(L,.9)} ${P(4.4,.9)} ${P(5,2.7)}" fill="#ffe500" stroke="#120a1b" stroke-width=".6" stroke-linejoin="round"/></svg>`};
 const nav=()=>{$('nav').innerHTML=Q.map((_,i)=>{const r=S.A[i];return `<button data-i="${i}" class="${r?r.ok?'r':'w':''}" ${!S.end&&i===S.n?'aria-current="true"':''} aria-label="Soal ${i+1}${r?r.ok?', benar':', salah':''}">${i+1}${r?`<small>${r.ok?'✓':'✕'}</small>`:''}</button>`}).join('');
 const n=Object.keys(S.A).length;$('score').textContent=n?`${good()} benar dari ${n} dijawab`:'15 soal'};
+let stat=false;
 function draw(focus){
- nav();$('quiz').hidden=S.end;$('end').hidden=!S.end;save();
+ nav();
+ // run = percobaan yang sedang berjalan; dicatat begitu semua soal terjawab
+ S.run??={id:Date.now(),n:Q.length};
+ if(Object.keys(S.A).length===Q.length)Riwayat.catat(KEY,S.run,Q.length,Q.map((_,i)=>i).filter(i=>!S.A[i].ok));
+ $('quiz').hidden=S.end||stat;$('end').hidden=$('revs').hidden=!S.end||stat;$('stat').hidden=!S.end&&!stat;$('lihat').hidden=S.end;$('lihat').textContent=stat?'Kembali ke kuis':'Statistik';save();
+ if(S.end||stat)Riwayat.gambar($('stat'),KEY,Q);
  if(S.end)return finish();
  const q=Q[S.n],r=S.A[S.n],d=S.D[S.n]??'';
  $('pic').innerHTML=`<img src="${q.i}.jpg" alt="Foto mikroskop untuk soal ${S.n+1}${q.a?', satu struktur ditunjuk panah kuning':''}">`;
@@ -108,15 +124,18 @@ function draw(focus){
 function finish(){const g=good();$('big').textContent=`${g}/${Q.length}`;$('msg').textContent=g===Q.length?'Semua benar.':`${Q.length-g} soal perlu diulang.`;$('again').hidden=g===Q.length;
  $('rev').innerHTML=Q.map((q,i)=>`<button data-i="${i}"><img src="${q.i}.jpg" alt=""><span><b style="color:var(--${S.A[i]?.ok?'ok':'no'})">${i+1}. ${S.A[i]?.ok?'Benar':'Salah'}</b>${q.s}</span></button>`).join('')}
 const answer=(t,ok)=>{S.A[S.n]={t,ok};delete S.D[S.n];draw(true)};
-const open=e=>{const b=e.target.closest('[data-i]');if(b){S.n=+b.dataset.i;S.end=false;draw();scrollTo(0,0)}};
+const open=e=>{const b=e.target.closest('[data-i]');if(b){S.n=+b.dataset.i;S.end=stat=false;draw();scrollTo(0,0)}};
 $('nav').onclick=open;$('rev').onclick=open;
 $('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(b&&!S.A[S.n]){S.D[S.n]=Q[S.n].o[b.dataset.o];draw();$('opts').children[b.dataset.o].focus()}};
 $('ans').oninput=()=>{S.D[S.n]=$('ans').value;save()};
 $('ask').onsubmit=e=>{e.preventDefault();if(S.A[S.n])return;const q=Q[S.n],t=(S.D[S.n]||'').trim();if(!t){$('fb').textContent=q.o?'Pilih satu jawaban dulu.':'Tulis jawabanmu dulu.';return}answer(t,q.o?t===q.s:check(q,t))};
 $('skip').onclick=()=>answer('',false);
 $('fix').onclick=()=>{const r=S.A[S.n];r.m=!r.m;r.ok=r.m;draw()};
+$('lihat').onclick=()=>{stat=!stat;draw();scrollTo(0,0)};
+$('stat').onclick=e=>{const b=e.target.closest('[data-hapus]');if(!b)return;if(b.dataset.hapus==='1'){b.dataset.hapus='2';b.textContent='Yakin? Klik lagi untuk menghapus semua riwayat';return}
+ Riwayat.tulis(KEY,[]);if(Object.keys(S.A).length===Q.length)S.run.hapus=true;draw()};
 $('next').onclick=()=>{if(Object.keys(S.A).length===Q.length)S.end=true;else do S.n=(S.n+1)%Q.length;while(S.A[S.n]);draw();scrollTo(0,0)};
-$('again').onclick=()=>{for(const i in S.A)if(!S.A[i].ok)delete S.A[i];S.n=Q.findIndex((_,i)=>!S.A[i]);S.end=false;draw();scrollTo(0,0)};
+$('again').onclick=()=>{S.run={id:Date.now(),n:Q.length-good()};for(const i in S.A)if(!S.A[i].ok)delete S.A[i];S.n=Q.findIndex((_,i)=>!S.A[i]);S.end=false;draw();scrollTo(0,0)};
 $('reset').onclick=()=>{S={n:0,A:{},D:{},end:false};draw();scrollTo(0,0)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const start=d=>{try{d=d?.A?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.A&&d.D)S=d;draw()};
