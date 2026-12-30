@@ -28,7 +28,7 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 #nav small{display:block;font-size:13px;line-height:1}
 @media(max-width:700px){#nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
 </style>
-<p style="margin:0 0 8px"><a href="../" style="color:inherit;font-weight:600;display:inline-block;padding:10px 0">← Beranda</a></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px;min-height:48px"><a href="../" style="color:inherit;font-weight:600;padding:10px 0">← Beranda</a><button type="button" id="ulang" hidden>Ulang dari awal</button></div>
 <header><h1>Kuis histologi jaringan saraf</h1><b id="score" aria-live="polite"></b></header>
 <nav id="nav" aria-label="Nomor soal"></nav>
 <style>
@@ -79,7 +79,7 @@ function draw(focus){
  // run = percobaan yang sedang berjalan; dicatat begitu semua soal terjawab
  S.run??={id:Date.now(),n:Q.length};
  if(Object.keys(S.A).length===Q.length)Riwayat.catat(KEY,S.run,Q.length,Q.map((_,i)=>i).filter(i=>!S.A[i].ok));
- $('quiz').hidden=S.end;$('end').hidden=$('revs').hidden=$('stat').hidden=!S.end;save();
+ $('ulang').hidden=S.end||!Object.keys(S.A).length;$('quiz').hidden=S.end;$('end').hidden=$('revs').hidden=$('stat').hidden=!S.end;save();
  if(S.end)Riwayat.gambar($('stat'),KEY,Q);
  if(S.end)return finish();
  const q=Q[S.n],r=S.A[S.n],d=S.D[S.n]??'';
@@ -107,6 +107,10 @@ $('ask').onsubmit=e=>{e.preventDefault();if(S.A[S.n])return;const q=Q[S.n],t=(S.
 $('skip').onclick=()=>answer('',false);
 $('fix').onclick=()=>{const r=S.A[S.n];r.m=!r.m;r.ok=r.m;draw()};
 Riwayat.tombolHapus($('stat'),()=>KEY,()=>draw());
+// Ulang di tengah jalan: butuh klik kedua, dan tidak dicatat sebagai percobaan.
+let yakin=0;const batal=()=>{clearTimeout(yakin);yakin=0;$('ulang').textContent='Ulang dari awal'};
+$('ulang').onclick=()=>{if(!yakin){$('ulang').textContent="Yakin? Klik lagi";yakin=setTimeout(batal,5000);return}
+ batal();S={n:0,A:{},D:{},end:false,P:S.P};draw();scrollTo(0,0)};
 $('next').onclick=()=>{if(Object.keys(S.A).length===Q.length)S.end=true;else do S.n=(S.n+1)%Q.length;while(S.A[S.n]);draw();scrollTo(0,0)};
 $('again').onclick=()=>{S.run={id:Date.now(),n:Q.length-good()};for(const i in S.A)if(!S.A[i].ok)delete S.A[i];S.n=Q.findIndex((_,i)=>!S.A[i]);S.end=false;draw();scrollTo(0,0)};
 $('reset').onclick=()=>{S={n:0,A:{},D:{},end:false};draw();scrollTo(0,0)};
