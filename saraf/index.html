@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis histologi jaringan saraf</title>
+<meta name="description" content="Kuis interaktif 15 soal identifikasi preparat histologi jaringan saraf dalam bahasa Indonesia. Setiap soal menampilkan foto mikroskop dengan panah kuning; jawab lewat isian singkat atau pilihan ganda, lalu lihat pembahasan dan skor. Latihan responsi praktikum.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b9f3da,#1c1029);--ink:light-dark(#34124f,#f6eaf6);--card:light-dark(#fff,#2d1b40);--pink:light-dark(#c91d68,#ff7db1);--on:light-dark(#fff,#2a0a1a);--line:light-dark(#8a6fa3,#8570a0);--ok:light-dark(#0b6b4a,#7ff0c0);--no:light-dark(#b3131f,#ff9c96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0;font-weight:800}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.18;margin:4px 0 18px;font-weight:800}
+p{margin:0 0 12px}
+button,input{font:inherit;color:inherit;min-height:48px;border-radius:10px}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600}
+button.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+#nav{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin-bottom:18px}
+#nav button{padding:0;min-height:44px;border-width:2px}
+#nav [aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#nav .r:not([aria-current]){color:var(--ok);border-color:var(--ok)}#nav .w:not([aria-current]){color:var(--no);border-color:var(--no)}
+#nav small{display:block;font-size:13px;line-height:1}
+@media(max-width:700px){#nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+<p style="margin:0 0 10px"><a href="../" style="color:inherit;font-weight:600;display:inline-block;padding:6px 0">← Semua kuis</a></p>
+<header><h1>Kuis histologi jaringan saraf</h1><b id="score" aria-live="polite"></b></header>
+<nav id="nav" aria-label="Nomor soal"></nav>
+<style>
+#quiz{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--card);border-radius:18px;overflow:hidden}
+#fig{position:relative;margin:0;background:#120a1b;display:flex;align-items:center}
+#pic{position:relative;width:100%}#pic img,#pic svg{display:block;width:100%}#pic svg{position:absolute;inset:0;height:100%}
+#ask{padding:26px}#kind{color:var(--pink);font-weight:600;margin:0}
+#opts{display:grid;gap:9px}#opts button{text-align:start;white-space:normal}
+#opts .sel{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+#opts .r{border-color:var(--ok);color:var(--ok);box-shadow:inset 0 0 0 1px}#opts .w{border-color:var(--no);color:var(--no);box-shadow:inset 0 0 0 1px}
+#opts button:disabled{cursor:default}
+#txt label{display:block;font-weight:600;margin-bottom:6px}#ans{width:100%;border:2px solid var(--line);background:var(--bg);padding:9px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#fb{margin-top:18px}#fb h3{margin:0 0 6px;font-size:21px}#fb h3.r{color:var(--ok)}#fb h3.w{color:var(--no)}
+@media(max-width:820px){#quiz{grid-template-columns:minmax(0,1fr)}#ask{padding:18px 16px}}
+</style>
+<section id="quiz">
+<figure id="fig"><div id="pic"></div></figure>
+<form id="ask"><p id="kind"></p><h2 id="q"></h2><div id="opts"></div>
+<div id="txt"><label for="ans">Jawabanmu</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div>
+<div class="row" id="act"><button class="go">Submit jawaban</button><button type="button" id="skip">Tidak tahu</button></div>
+<div id="fb" aria-live="polite"></div>
+<div class="row" id="nx"><button type="button" id="next" class="go"></button><button type="button" id="fix"></button></div></form></section>
+<style>
+#end{background:var(--card);border-radius:18px;padding:26px}#end .big{font-size:clamp(52px,9vw,92px);line-height:1;font-weight:800;color:var(--pink)}
+#rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:22px}
+#rev button{padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column}#rev img{width:100%;height:120px;object-fit:cover;display:block}#rev span{padding:10px 12px;font-weight:400}#rev b{display:block}
+</style>
+<section id="end" hidden><div class="big" id="big"></div><h2 id="msg"></h2><div class="row"><button class="go" id="again">Ulangi yang salah</button><button id="reset">Mulai dari awal</button></div><div id="rev"></div></section>
+</main><script>
+{
+// a: [ujung x, ujung y, pangkal x, pangkal y] dalam persen gambar
+const Q=[
+{i:'cblow',q:'Apa nama preparat ini?',k:['cerebellum','serebelum','cerebelum','otak kecil','cortex cerebelli','korteks serebeli'],no:['cerebrum','serebrum'],s:'Cerebellum',e:'Cirinya lipatan (folia) dengan korteks tiga lapis: stratum molekulare yang pucat di luar, sel Purkinje, lalu stratum granulosum yang padat. Substansia alba ada di tengah.'},
+{i:'cblow',a:[56,24,70,7],q:'Lapisan apa yang ditunjuk panah?',o:['Stratum granulosum','Stratum molekulare','Substansia alba','Piamater'],s:'Stratum molekulare',e:'Ini lapisan korteks cerebellum paling luar. Tampak pucat karena isinya kebanyakan serabut dan hanya sedikit badan sel.'},
+{i:'cbhigh',a:[19,42,36,27],q:'Sel apa yang ditunjuk panah?',k:['sel purkinje','purkinje','purkinye','neuron purkinje'],s:'Sel Purkinje',e:'Badan selnya besar seperti botol dan berjajar di batas stratum molekulare dan stratum granulosum. Dendritnya menjulur ke stratum molekulare.'},
+{i:'cbhigh',a:[17,77,35,58],q:'Lapisan apa yang ditunjuk panah?',o:['Stratum molekulare','Stratum neuronorum (sel Purkinje)','Substansia alba','Stratum granulosum'],s:'Stratum granulosum',e:'Lapisan ini penuh inti kecil, bulat, ungu, dan rapat. Itu inti sel-sel granular.'},
+{i:'medspin',q:'Apa nama preparat ini?',k:['medulla spinalis','medula spinalis','sumsum tulang belakang','spinal cord'],no:['medulla oblongata','medula oblongata'],s:'Medulla spinalis',e:'Substansia grisea ada di dalam dan substansia alba di luar, kebalikan dari cerebellum. Di tengahnya ada kanalis sentralis.'},
+{i:'medspin',a:[48.5,52.5,66,30],q:'Struktur berlubang apa yang ditunjuk panah?',k:['kanalis sentralis','canalis centralis','kanalis centralis','canalis sentralis','kanal sentral','central canal'],s:'Kanalis sentralis',e:'Saluran kecil di tengah substansia grisea ini dibatasi oleh sel ependim.'},
+{i:'medspin',a:[27,41,10,16],q:'Daerah apa yang ditunjuk panah?',o:['Substansia grisea','Substansia alba','Piamater','Kanalis sentralis'],s:'Substansia grisea',e:'Daerah bagian dalam ini berisi badan sel saraf (neurositus), akson, dan neuroglia. Substansia alba di luarnya berisi akson dan neuroglia.'},
+{i:'melintang',q:'Apa nama preparat ini?',o:['Nervus perifer potongan membujur','Ganglion spinale','Nervus perifer potongan melintang','Korpuskulum Vater Pacini'],s:'Nervus perifer potongan melintang',e:'Tampak banyak fasikulus bulat. Di dalamnya, akson terlihat sebagai titik-titik yang dikelilingi daerah kosong bekas mielin.'},
+{i:'melintang',a:[22.3,72.5,6,58],q:'Jaringan ikat pembungkus satu fasikulus ini disebut apa?',k:['perineurium','perinerium','perineureum'],no:['epineurium','endoneurium'],s:'Perineurium',e:'Perineurium membungkus satu fasikulus, epineurium membungkus seluruh saraf, dan endoneurium membungkus tiap akson.'},
+{i:'membujur',a:[43,10,59,25],q:'Preparat ini nervus perifer membujur. Inti ungu yang ditunjuk panah milik sel apa?',o:['Sel satelit','Sel Schwann','Oligodendrosit','Sel Purkinje'],s:'Sel Schwann',e:'Sel Schwann membentuk mielin di sistem saraf tepi, dan intinya tampak pipih memanjang di antara serabut. Oligodendrosit membentuk mielin di sistem saraf pusat.'},
+{i:'spinale',q:'Apa nama preparat ini?',o:['Ganglion otonom (simpatis)','Cerebellum','Medulla spinalis','Ganglion spinale (sensorik)'],s:'Ganglion spinale (sensorik)',e:'Badan sel sarafnya bulat, berkelompok, dan intinya di pusat, dengan kapsul jaringan ikat di tepi. Pada ganglion otonom, inti neuron agak menepi.'},
+{i:'otonom',q:'Apa nama preparat ini? Sebutkan jenis ganglionnya.',k:['ganglion otonom','ganglia otonom','ganglion simpatis','ganglion simpatikum','ganglion otonom simpatis','ganglion otonom simpatikum','ganglia simpatis','ganglion autonom','otonom','simpatis'],no:['ganglion parasimpatis','parasimpatis'],s:'Ganglion otonom (simpatis)',e:'Badan sel sarafnya tersebar di antara serabut saraf dan intinya agak menepi. Pada ganglion spinale, inti neuron ada di pusat.'},
+{i:'otonom',a:[67,68.5,83,54],q:'Inti-inti kecil ungu di sekitar badan neuron ini milik sel apa?',o:['Sel satelit','Sel ependim','Sel granular','Mikroglia'],s:'Sel satelit',e:'Sel satelit adalah sel glia sistem saraf tepi yang mengelilingi badan sel saraf di ganglion.'},
+{i:'meissner',q:'Reseptor apa yang ada di dalam lingkaran hitam?',k:['meissner','meisner','meissners','meissner corpuscle'],s:'Korpuskulum Meissner',e:'Letaknya di papila dermis, tepat di bawah epidermis. Fungsinya menerima sentuhan halus.'},
+{i:'pacini',q:'Apa nama reseptor sensorik ini?',k:['vater pacini','pacini','paccini','vater paccini','vetter pacini','pacinian','vater'],s:'Korpuskulum Vater Pacini',e:'Lamela konsentrisnya mirip irisan bawang, dengan ujung saraf di tengah. Letaknya di tela subkutanea, dan fungsinya menerima tekanan dan getaran.'}];
+const $=i=>document.getElementById(i),KEY='kuis-histo-saraf-1';
+let S={n:0,A:{},D:{},end:false};
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\b(korpuskel|korpuskulum|korpuskulus|corpusculum|corpuscle|corpuscles|badan|reseptor|preparat|struktur)\b/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const check=(q,t)=>{const a=norm(t);if(!a)return false;const d=l=>Math.min(99,...l.map(k=>lev(a,norm(k))));const y=d(q.k);return y===0||(y<=(a.length>8?2:a.length>5?1:0)&&y<d(q.no||[]))};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const good=()=>Object.values(S.A).filter(x=>x.ok).length;
+const arrow=(a,h)=>{const[x,y,u,v]=[a[0],a[1]*h/100,a[2],a[3]*h/100],t=Math.atan2(v-y,u-x),P=(d,s)=>`${x+d*Math.cos(t)-s*Math.sin(t)},${y+d*Math.sin(t)+s*Math.cos(t)}`,L=Math.hypot(u-x,v-y);
+return `<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${P(0,0)} ${P(5,-2.7)} ${P(4.4,-.9)} ${P(L,-.9)} ${P(L,.9)} ${P(4.4,.9)} ${P(5,2.7)}" fill="#ffe500" stroke="#120a1b" stroke-width=".6" stroke-linejoin="round"/></svg>`};
+const nav=()=>{$('nav').innerHTML=Q.map((_,i)=>{const r=S.A[i];return `<button data-i="${i}" class="${r?r.ok?'r':'w':''}" ${!S.end&&i===S.n?'aria-current="true"':''} aria-label="Soal ${i+1}${r?r.ok?', benar':', salah':''}">${i+1}${r?`<small>${r.ok?'✓':'✕'}</small>`:''}</button>`}).join('');
+const n=Object.keys(S.A).length;$('score').textContent=n?`${good()} benar dari ${n} dijawab`:'15 soal'};
+function draw(focus){
+ nav();$('quiz').hidden=S.end;$('end').hidden=!S.end;save();
+ if(S.end)return finish();
+ const q=Q[S.n],r=S.A[S.n],d=S.D[S.n]??'';
+ $('pic').innerHTML=`<img src="${q.i}.jpg" alt="Foto mikroskop untuk soal ${S.n+1}${q.a?', satu struktur ditunjuk panah kuning':''}">`;
+ const im=$('pic').firstChild,put=()=>{if(q.a&&im.isConnected&&!$('pic').querySelector('svg'))im.insertAdjacentHTML('afterend',arrow(q.a,100*im.naturalHeight/im.naturalWidth))};
+ im.complete&&im.naturalWidth?put():im.onload=put;
+ $('kind').textContent=`Soal ${S.n+1}, ${q.o?'pilihan ganda':'isian singkat'}`;$('q').textContent=q.q;
+ $('txt').hidden=!!q.o;$('opts').hidden=!q.o;
+ $('opts').innerHTML=(q.o||[]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${r?r.t===o:d===o}" ${r?'disabled':''} class="${r?o===q.s?'r':o===r.t?'w':'':d===o?'sel':''}">${'ABCD'[i]}. ${o}</button>`).join('');
+ $('ans').value=q.o?'':r?r.t:d;$('ans').disabled=!!r;
+ $('act').hidden=!!r;$('nx').hidden=!r;$('fb').textContent='';
+ if(r){const h=document.createElement('h3'),p=document.createElement('p');h.className=r.ok?'r':'w';h.textContent=r.ok?'Benar':'Belum tepat';if(!r.ok||!q.o)h.textContent+=`: ${q.s}`;p.textContent=q.e;$('fb').append(h,p);
+  $('next').textContent=Object.keys(S.A).length===Q.length?'Lihat skor':'Soal berikutnya';
+  $('fix').hidden=!!q.o||!r.t||(r.ok&&!r.m);$('fix').textContent=r.m?'Batalkan, jawabanku salah':'Jawabanku sebenarnya benar';
+  if(focus)$('next').focus({preventScroll:true})}
+}
+function finish(){const g=good();$('big').textContent=`${g}/${Q.length}`;$('msg').textContent=g===Q.length?'Semua benar.':`${Q.length-g} soal perlu diulang.`;$('again').hidden=g===Q.length;
+ $('rev').innerHTML=Q.map((q,i)=>`<button data-i="${i}"><img src="${q.i}.jpg" alt=""><span><b style="color:var(--${S.A[i]?.ok?'ok':'no'})">${i+1}. ${S.A[i]?.ok?'Benar':'Salah'}</b>${q.s}</span></button>`).join('')}
+const answer=(t,ok)=>{S.A[S.n]={t,ok};delete S.D[S.n];draw(true)};
+const open=e=>{const b=e.target.closest('[data-i]');if(b){S.n=+b.dataset.i;S.end=false;draw();scrollTo(0,0)}};
+$('nav').onclick=open;$('rev').onclick=open;
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(b&&!S.A[S.n]){S.D[S.n]=Q[S.n].o[b.dataset.o];draw();$('opts').children[b.dataset.o].focus()}};
+$('ans').oninput=()=>{S.D[S.n]=$('ans').value;save()};
+$('ask').onsubmit=e=>{e.preventDefault();if(S.A[S.n])return;const q=Q[S.n],t=(S.D[S.n]||'').trim();if(!t){$('fb').textContent=q.o?'Pilih satu jawaban dulu.':'Tulis jawabanmu dulu.';return}answer(t,q.o?t===q.s:check(q,t))};
+$('skip').onclick=()=>answer('',false);
+$('fix').onclick=()=>{const r=S.A[S.n];r.m=!r.m;r.ok=r.m;draw()};
+$('next').onclick=()=>{if(Object.keys(S.A).length===Q.length)S.end=true;else do S.n=(S.n+1)%Q.length;while(S.A[S.n]);draw();scrollTo(0,0)};
+$('again').onclick=()=>{for(const i in S.A)if(!S.A[i].ok)delete S.A[i];S.n=Q.findIndex((_,i)=>!S.A[i]);S.end=false;draw();scrollTo(0,0)};
+$('reset').onclick=()=>{S={n:0,A:{},D:{},end:false};draw();scrollTo(0,0)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{try{d=d?.A?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.A&&d.D)S=d;draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
