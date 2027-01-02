@@ -1,4 +1,4 @@
-# Pentul
+# anatomimudah
 
 Simulasi tentamen anatomi blok neurosensori. Pengguna cukup membuka link, tanpa login. Admin masuk lewat "Masuk admin" di bagian bawah halaman.
 
