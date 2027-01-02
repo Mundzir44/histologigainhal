@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin soal histologi</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b9f3da,#1c1029);--ink:light-dark(#34124f,#f6eaf6);--card:light-dark(#fff,#2d1b40);--pink:light-dark(#c91d68,#ff7db1);--on:light-dark(#fff,#2a0a1a);--line:light-dark(#8a6fa3,#8570a0);--ok:light-dark(#0b6b4a,#7ff0c0);--no:light-dark(#b3131f,#ff9c96);--tint:light-dark(#f3ecf8,#3b2652)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 64px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0;font-weight:800}
+h2{font-size:clamp(21px,2.4vw,27px);line-height:1.2;margin:0 0 14px;font-weight:800}
+p{margin:0 0 12px}
+button,input,textarea{font:inherit;color:inherit;border-radius:10px}
+button,input[type=text],input[type=email],input[type=password],input[type=search],input[type=number]{min-height:48px}
+button,.tbl{cursor:pointer;border:2px solid var(--line);background:var(--card);padding:9px 18px;font-weight:600}
+.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
+button:disabled{opacity:.55;cursor:default}
+input:not([type=radio],[type=checkbox],[type=file]),textarea{width:100%;border:2px solid var(--line);background:var(--card);padding:9px 14px}
+textarea{resize:vertical;display:block}
+input[type=radio],input[type=checkbox]{accent-color:var(--pink);width:20px;height:20px;flex:none;margin:0}
+:focus-visible,.tbl:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.kartu{background:var(--card);border-radius:18px;padding:24px}
+.atas{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.atas a{color:inherit;font-weight:600}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.info{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;margin-bottom:16px}
+.pesan{min-height:1.5em;margin:12px 0 0;font-weight:600}.pesan.w{color:var(--no)}.pesan.r{color:var(--ok)}
+#masuk{max-width:440px;margin:6vh auto 0}#masuk label,.isian>label,.isian>.lb{display:block;font-weight:600;margin:0 0 6px}#masuk input{margin-bottom:14px}
+.tab{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:14px;margin-bottom:14px;overflow-x:auto}
+.tab button{border:0;background:none;flex:1 0 auto;white-space:nowrap;min-height:44px}.tab [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#cari{flex:1 1 220px;width:auto}
+#daftar{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+#daftar li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border-radius:14px;padding:12px}
+#daftar img{width:112px;height:84px;object-fit:cover;border-radius:9px;display:block;background:#120a1b}
+#daftar b{display:block;line-height:1.3}#daftar small{display:block;font-size:15px}
+#daftar .draf{display:inline;color:var(--no);font-weight:600}
+@media(max-width:700px){#daftar li{grid-template-columns:84px minmax(0,1fr);gap:12px}#daftar img{width:84px;height:72px}#daftar .baris{grid-column:1/-1}#daftar .baris button{flex:1}}
+#edit form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){#edit form{grid-template-columns:minmax(0,1fr)}}
+#pic{position:relative;background:#120a1b;border-radius:12px;overflow:hidden;min-height:160px;display:grid;align-items:center}
+#pic img{display:block;width:100%;user-select:none;-webkit-user-drag:none}#pic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pic.tandai{cursor:crosshair;touch-action:none}#pic p{color:#f6eaf6;text-align:center;margin:0;padding:24px}
+.isian{margin-bottom:20px}.isian small{display:block;font-size:15px;margin-top:5px}
+.pil{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{display:flex;gap:9px;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer}.seg label:has(:checked){border-color:var(--pink);background:var(--tint)}
+.cek{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+#galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px;max-height:290px;overflow:auto;padding:4px}
+#galeri button{padding:0;min-height:0;overflow:hidden}#galeri img{display:block;width:100%;height:70px;object-fit:cover}#galeri [aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+.tbl{display:inline-flex;align-items:center;min-height:48px;border-radius:10px;position:relative}.tbl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+</style></head><body><main>
+<header class="atas"><h1>Admin soal histologi</h1><div class="baris"><a href="../">Lihat web</a><button id="keluar" hidden>Keluar</button></div></header>
+<p class="info" id="info" hidden></p>
+
+<form class="kartu" id="masuk" hidden><h2>Masuk sebagai admin</h2>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+<label for="sandi">Kata sandi</label><input id="sandi" type="password" autocomplete="current-password" required>
+<button class="go">Masuk</button><p class="pesan w" id="pm" role="alert"></p></form>
+
+<section id="kelola" hidden>
+<div class="tab" id="tab" role="group" aria-label="Praktikum"></div>
+<div class="kartu" id="impor" hidden><h2>Database masih kosong</h2><p id="ti"></p><button class="go" id="bi">Pindahkan soal bawaan</button></div>
+<div id="alat"><div class="baris"><input type="search" id="cari" placeholder="Cari pertanyaan atau jawaban" aria-label="Cari soal"><button class="go" id="tambah">Tambah soal</button></div></div>
+<p class="pesan" id="pk" role="status"></p><ul id="daftar"></ul></section>
+
+<section id="edit" hidden><h2 id="je"></h2><form novalidate>
+<div class="kartu">
+<div class="isian"><span class="lb">Foto preparat</span><div id="pic"></div></div>
+<div class="isian"><div class="baris"><label class="tbl">Unggah foto baru<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label><button type="button" id="bg" aria-expanded="false">Pakai foto yang ada</button></div><div id="galeri" hidden></div></div>
+<div class="isian" style="margin:0"><span class="lb" id="lt">Tanda pada foto</span><div class="seg" role="radiogroup" aria-labelledby="lt"><label><input type="radio" name="tanda" value="">Tanpa tanda</label><label><input type="radio" name="tanda" value="a">Panah</label><label><input type="radio" name="tanda" value="r">Rentang lapisan</label></div><small id="kt"></small></div>
+</div>
+<div class="kartu">
+<div class="isian"><label for="fq">Pertanyaan</label><textarea id="fq" rows="3" maxlength="400"></textarea></div>
+<div class="isian"><span class="lb" id="lj">Jenis soal</span><div class="seg" role="radiogroup" aria-labelledby="lj"><label><input type="radio" name="jenis" value="o">Pilihan ganda</label><label><input type="radio" name="jenis" value="k">Isian singkat</label></div></div>
+<div class="isian" id="po"><span class="lb">Pilihan jawaban</span><div id="opsi"></div><small>Tandai bulatan di samping jawaban yang benar. Minimal dua pilihan.</small></div>
+<div id="pi"><div class="isian"><label for="fs">Jawaban benar</label><input type="text" id="fs" maxlength="120"></div>
+<div class="isian"><label for="fk">Jawaban lain yang juga diterima</label><textarea id="fk" rows="3"></textarea><small>Satu jawaban per baris, misalnya sinonim atau ejaan lain. Salah ketik kecil sudah ditoleransi otomatis.</small></div></div>
+<div class="isian"><label for="fe">Pembahasan</label><textarea id="fe" rows="4" maxlength="1200"></textarea></div>
+<div class="isian"><label for="fn">Nomor urut</label><input type="number" id="fn" min="1" style="max-width:130px"></div>
+<label class="cek"><input type="checkbox" id="fa">Tampilkan ke pengguna</label>
+<div class="baris" style="margin-top:16px"><button class="go" id="simpan">Simpan soal</button><button type="button" id="batal">Batal</button></div><p class="pesan w" id="pe" role="alert"></p>
+</div></form></section>
+</main>
+<script src="../config.js"></script><script src="../saraf/soal.js?v=7"></script><script src="../visus/soal.js?v=7"></script><script src="../kulit/soal.js?v=7"></script><script data-mentah src="../bank.js?v=7"></script><script src="supabase.js"></script><script src="admin.js?v=1"></script>
+</body></html>

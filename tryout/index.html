@@ -29,7 +29,7 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 @media(max-width:820px){#nav{display:flex;overflow-x:auto;padding:4px 4px 8px}#nav button{flex:none;width:46px}}
 </style>
 <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px;min-height:48px"><a href="../" style="color:inherit;font-weight:600;padding:10px 0">← Beranda</a><button type="button" id="ulang" hidden>Ulang dari awal</button></div>
-<header><h1>Tryout histologi</h1><b id="score" aria-live="polite"></b></header>
+<header><h1>Tryout histologi</h1><b id="score" aria-live="polite">Memuat soal...</b></header>
 <nav id="nav" aria-label="Nomor soal"></nav>
 <style>
 #quiz{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--card);border-radius:18px;overflow:hidden}
@@ -47,7 +47,7 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 #nav .isi:not([aria-current]){background:light-dark(#ded0ec,#4a3364);border-color:var(--ink)}
 </style>
 <p id="info" style="margin:0 0 14px"></p>
-<section id="quiz">
+<section id="quiz" hidden>
 <figure id="fig"><div id="pic"></div></figure>
 <form id="ask"><p id="kind"></p><h2 id="q"></h2><div id="opts"></div>
 <div id="txt"><label for="ans">Jawabanmu</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div>
@@ -63,15 +63,15 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 <section id="end" hidden><div class="big" id="big"></div><h2 id="msg"></h2><div class="row"><button class="go" id="again">Ulangi yang salah</button><button id="baru">Tryout baru, soal lain</button><button id="reset">Ulangi paket ini</button></div><h3 style="margin:26px 0 4px;font-size:19px">Nilai per praktikum</h3><ul class="bg" id="bagian"></ul></section>
 <section id="stat" class="stat" hidden></section>
 <section id="revs" hidden><h2>Semua soal</h2><div id="rev"></div></section>
-</main><script src="../riwayat.js?v=6"></script><script src="../saraf/soal.js?v=6"></script><script src="../visus/soal.js?v=6"></script><script src="../kulit/soal.js?v=6"></script><script src="soal.js?v=6"></script><script>
-{
+</main><script src="../config.js"></script><script src="../riwayat.js?v=7"></script><script src="../saraf/soal.js?v=6"></script><script src="../visus/soal.js?v=6"></script><script src="../kulit/soal.js?v=6"></script><script src="soal.js?v=7"></script><script src="../bank.js?v=7"></script><script>
+Bank.siap.then(()=>{
 const Q=SOAL_TRYOUT;
 const $=i=>document.getElementById(i),KEY='kuis-histo-tryout-1';
-const N=SOAL_TRYOUT.paket,PER=N/BAGIAN_TRYOUT.length;
+const N=SOAL_TRYOUT.paket,per=B=>Math.min(10,B.length);
 const kocok=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // 10 soal acak per praktikum. Foto yang sama dipakai sesedikit mungkin supaya soalnya beragam.
 const ambil=()=>kocok(BAGIAN_TRYOUT.flatMap(([,,B,mulai])=>{const pakai={},hasil=[];let sisa=kocok([...B.keys()]);
- for(let batas=1;hasil.length<PER;batas++)sisa=sisa.filter(i=>{const f=B[i].i;if(hasil.length>=PER||(pakai[f]||0)>=batas)return true;pakai[f]=(pakai[f]||0)+1;hasil.push(mulai+i);return false});
+ for(let batas=1;hasil.length<per(B);batas++)sisa=sisa.filter(i=>{const f=B[i].i;if(hasil.length>=per(B)||(pakai[f]||0)>=batas)return true;pakai[f]=(pakai[f]||0)+1;hasil.push(mulai+i);return false});
  return hasil}));
 const mulaiBaru=P=>({n:0,T:{},A:{},end:false,P,run:{id:Date.now(),n:N}});
 // P: 30 indeks soal. T: jawaban yang ditulis. A: hasil penilaian, baru diisi setelah dikumpulkan.
@@ -101,15 +101,15 @@ function draw(){
  nav();catat();batalK();
  const sudah=nilai();
  $('ulang').hidden=sudah||!S.P.some(c=>!S.A[c]&&isi(c));$('quiz').hidden=S.end;$('end').hidden=$('revs').hidden=$('stat').hidden=!S.end;
- $('info').hidden=sudah;$('info').textContent='30 soal, 10 dari tiap praktikum. Jawaban bisa diganti sampai kamu menekan Kumpulkan. Skor dan pembahasan muncul sesudahnya.';save();
+ $('info').hidden=sudah;$('info').textContent=N+' soal dari ketiga praktikum. Jawaban bisa diganti sampai kamu menekan Kumpulkan. Skor dan pembahasan muncul sesudahnya.';save();
  if(S.end){Riwayat.gambar($('stat'),KEY,Q);return finish()}
  const c=S.P[S.n],q=Q[c],r=S.A[c],d=S.T[c]??'';
- $('pic').innerHTML=`<img src="${q.i}.jpg" alt="Foto mikroskop untuk soal ${S.n+1}${q.a||q.r?', satu bagian ditunjuk panah kuning':''}">`;
+ $('pic').innerHTML=`<img src="${foto('',q.i)}" alt="Foto mikroskop untuk soal ${S.n+1}${q.a||q.r?', satu bagian ditunjuk panah kuning':''}">`;
  const im=$('pic').firstChild,put=()=>{if((q.a||q.r)&&im.isConnected&&!$('pic').querySelector('svg'))im.insertAdjacentHTML('afterend',(q.a?arrow:arrow2)(q.a||q.r,100*im.naturalHeight/im.naturalWidth))};
  im.complete&&im.naturalWidth?put():im.onload=put;
  $('kind').textContent=`Soal ${S.n+1}, ${q.o?'pilihan ganda':'isian singkat'}`;$('q').textContent=q.q;
  $('txt').hidden=!!q.o;$('opts').hidden=!q.o;
- $('opts').innerHTML=(q.o||[]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${d===o}" ${r?'disabled':''} class="${r?o===q.s?'r':o===d?'w':'':d===o?'sel':''}">${'ABCD'[i]}. ${o}</button>`).join('');
+ $('opts').innerHTML=(q.o||[]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${d===o}" ${r?'disabled':''} class="${r?o===q.s?'r':o===d?'w':'':d===o?'sel':''}">${'ABCD'[i]}. ${esc(o)}</button>`).join('');
  $('ans').value=q.o?'':d;$('ans').disabled=!!r;
  $('act').hidden=!!r;$('nx').hidden=!r;$('fb').textContent='';
  $('simpan').className=kosong()?'go':'';$('kumpul').className=kosong()?'':'go';
@@ -118,8 +118,8 @@ function draw(){
   $('fix').hidden=!sudah||!!q.o||!d.trim()||r.p||(r.ok&&!r.m);$('fix').textContent=r.m?'Batalkan, jawabanku salah':'Jawabanku sebenarnya benar'}
 }
 function finish(){const g=good();$('big').textContent=`${g}/${N}`;$('msg').textContent=g===N?'Semua benar.':`${N-g} soal perlu diulang.`;$('again').hidden=g===N;
- $('bagian').innerHTML=BAGIAN_TRYOUT.map(([n,,,m])=>{const b=S.P.filter(c=>c>=m&&c<m+1000&&S.A[c].ok).length;return `<li><b>${n}</b><div><i style="width:${b/PER*100}%"></i></div><span>${b}/${PER}</span></li>`}).join('');
- $('rev').innerHTML=S.P.map((k,i)=>`<button data-i="${i}"><img loading="lazy" src="${Q[k].i}.jpg" alt=""><span><b style="color:var(--${S.A[k].ok?'ok':'no'})">${i+1}. ${S.A[k].ok?'Benar':'Salah'}</b>${Q[k].s}</span></button>`).join('')}
+ $('bagian').innerHTML=BAGIAN_TRYOUT.map(([n,,B,m])=>{const b=S.P.filter(c=>c>=m&&c<m+1000&&S.A[c].ok).length;return `<li><b>${n}</b><div><i style="width:${b/per(B)*100}%"></i></div><span>${b}/${per(B)}</span></li>`}).join('');
+ $('rev').innerHTML=S.P.map((k,i)=>`<button data-i="${i}"><img loading="lazy" src="${foto('',Q[k].i)}" alt=""><span><b style="color:var(--${S.A[k].ok?'ok':'no'})">${i+1}. ${S.A[k].ok?'Benar':'Salah'}</b>${esc(Q[k].s)}</span></button>`).join('')}
 const cur=()=>S.P[S.n],ke=n=>{S.n=n;S.end=false;draw();scrollTo(0,0)};
 const buka=e=>{const b=e.target.closest('[data-i]');if(b)ke(+b.dataset.i)};
 $('nav').onclick=buka;$('rev').onclick=buka;
@@ -139,5 +139,5 @@ $('again').onclick=()=>{S.run={id:Date.now(),n:N-good()};S.P.forEach(c=>{if(!S.A
 $('reset').onclick=()=>{S=mulaiBaru(S.P);draw();scrollTo(0,0)};$('baru').onclick=()=>{S=mulaiBaru(ambil());draw();scrollTo(0,0)};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.T&&d.A&&d.run&&d.P?.length===N&&d.P.every(c=>Q[c]))S=d}catch(e){}
 draw();
-}
+});
 </script></body></html>

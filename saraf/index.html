@@ -21,15 +21,15 @@ button.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
 </style><link rel="stylesheet" href="../riwayat.css?v=3"></head><body><main>
 <style>
 header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
-#nav{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin-bottom:18px}
+#nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-bottom:18px}
 #nav button{padding:0;min-height:44px;border-width:2px}
 #nav [aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #nav .r:not([aria-current]){color:var(--ok);border-color:var(--ok)}#nav .w:not([aria-current]){color:var(--no);border-color:var(--no)}
 #nav small{display:block;font-size:13px;line-height:1}
-@media(max-width:700px){#nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:700px){#nav{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}}
 </style>
 <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px;min-height:48px"><a href="../" style="color:inherit;font-weight:600;padding:10px 0">← Beranda</a><button type="button" id="ulang" hidden>Ulang dari awal</button></div>
-<header><h1>Kuis histologi jaringan saraf</h1><b id="score" aria-live="polite"></b></header>
+<header><h1>Kuis histologi jaringan saraf</h1><b id="score" aria-live="polite">Memuat soal...</b></header>
 <nav id="nav" aria-label="Nomor soal"></nav>
 <style>
 #quiz{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--card);border-radius:18px;overflow:hidden}
@@ -45,7 +45,7 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 #fb{margin-top:18px}#fb h3{margin:0 0 6px;font-size:21px}#fb h3.r{color:var(--ok)}#fb h3.w{color:var(--no)}
 @media(max-width:820px){#quiz{grid-template-columns:minmax(0,1fr)}#ask{padding:18px 16px}}
 </style>
-<section id="quiz">
+<section id="quiz" hidden>
 <figure id="fig"><div id="pic"></div></figure>
 <form id="ask"><p id="kind"></p><h2 id="q"></h2><div id="opts"></div>
 <div id="txt"><label for="ans">Jawabanmu</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div>
@@ -60,8 +60,8 @@ header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-con
 <section id="end" hidden><div class="big" id="big"></div><h2 id="msg"></h2><div class="row"><button class="go" id="again">Ulangi yang salah</button><button id="reset">Mulai dari awal</button></div></section>
 <section id="stat" class="stat" hidden></section>
 <section id="revs" hidden><h2>Semua soal</h2><div id="rev"></div></section>
-</main><script src="../riwayat.js?v=3"></script><script src="soal.js?v=3"></script><script>
-{
+</main><script src="../config.js"></script><script src="../riwayat.js?v=7"></script><script src="soal.js?v=7"></script><script src="../bank.js?v=7"></script><script>
+Bank.siap.then(()=>{
 const Q=SOAL_SARAF;
 const $=i=>document.getElementById(i),KEY='kuis-histo-saraf-1';
 let S={n:0,A:{},D:{},end:false};
@@ -70,10 +70,13 @@ const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i+
 const check=(q,t)=>{const a=norm(t);if(!a)return false;const d=l=>Math.min(99,...l.map(k=>lev(a,norm(k))));const y=d(q.k);return y===0||(y<=(a.length>8?2:a.length>5?1:0)&&y<d(q.no||[]))};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const good=()=>Object.values(S.A).filter(x=>x.ok).length;
-const arrow=(a,h)=>{const[x,y,u,v]=[a[0],a[1]*h/100,a[2],a[3]*h/100],t=Math.atan2(v-y,u-x),P=(d,s)=>`${x+d*Math.cos(t)-s*Math.sin(t)},${y+d*Math.sin(t)+s*Math.cos(t)}`,L=Math.hypot(u-x,v-y);
-return `<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${P(0,0)} ${P(5,-2.7)} ${P(4.4,-.9)} ${P(L,-.9)} ${P(L,.9)} ${P(4.4,.9)} ${P(5,2.7)}" fill="#ffe500" stroke="#120a1b" stroke-width=".6" stroke-linejoin="round"/></svg>`};
+const svg=(h,p)=>`<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${p}" fill="#ffe500" stroke="#120a1b" stroke-width=".6" stroke-linejoin="round"/></svg>`;
+const arrow2=(a,h)=>{const[x,y,u,v]=[a[0],a[1]*h/100,a[2],a[3]*h/100],t=Math.atan2(v-y,u-x),L=Math.hypot(u-x,v-y),P=(d,s)=>`${x+d*Math.cos(t)-s*Math.sin(t)},${y+d*Math.sin(t)+s*Math.cos(t)}`,z=Math.min(4,L*.36),b=z-.5;
+return svg(h,[[0,0],[z,-2.4],[b,-.8],[L-b,-.8],[L-z,-2.4],[L,0],[L-z,2.4],[L-b,.8],[b,.8],[z,2.4]].map(p=>P(...p)).join(' '))};
+const arrow=(a,h)=>{const x=a[0],y=a[1]*h/100,t=a.length>3?Math.atan2((a[3]-a[1])*h/100,a[2]-a[0]):a[2]*Math.PI/180,P=(d,s)=>`${x+d*Math.cos(t)-s*Math.sin(t)},${y+d*Math.sin(t)+s*Math.cos(t)}`;
+return svg(h,[[0,0],[5,-2.7],[4.4,-.9],[17,-.9],[17,.9],[4.4,.9],[5,2.7]].map(p=>P(...p)).join(' '))};
 const nav=()=>{$('nav').innerHTML=Q.map((_,i)=>{const r=S.A[i];return `<button data-i="${i}" class="${r?r.ok?'r':'w':''}" ${!S.end&&i===S.n?'aria-current="true"':''} aria-label="Soal ${i+1}${r?r.ok?', benar':', salah':''}">${i+1}${r?`<small>${r.ok?'✓':'✕'}</small>`:''}</button>`}).join('');
-const n=Object.keys(S.A).length;$('score').textContent=n?`${good()} benar dari ${n} dijawab`:'15 soal'};
+const n=Object.keys(S.A).length;$('score').textContent=n?`${good()} benar dari ${n} dijawab`:`${Q.length} soal`};
 function draw(focus){
  nav();
  // run = percobaan yang sedang berjalan; dicatat begitu semua soal terjawab
@@ -83,12 +86,12 @@ function draw(focus){
  if(S.end)Riwayat.gambar($('stat'),KEY,Q);
  if(S.end)return finish();
  const q=Q[S.n],r=S.A[S.n],d=S.D[S.n]??'';
- $('pic').innerHTML=`<img src="${q.i}.jpg" alt="Foto mikroskop untuk soal ${S.n+1}${q.a?', satu struktur ditunjuk panah kuning':''}">`;
- const im=$('pic').firstChild,put=()=>{if(q.a&&im.isConnected&&!$('pic').querySelector('svg'))im.insertAdjacentHTML('afterend',arrow(q.a,100*im.naturalHeight/im.naturalWidth))};
+ $('pic').innerHTML=`<img src="${foto('',q.i)}" alt="Foto mikroskop untuk soal ${S.n+1}${q.a||q.r?', satu struktur ditunjuk panah kuning':''}">`;
+ const im=$('pic').firstChild,put=()=>{if((q.a||q.r)&&im.isConnected&&!$('pic').querySelector('svg'))im.insertAdjacentHTML('afterend',(q.a?arrow:arrow2)(q.a||q.r,100*im.naturalHeight/im.naturalWidth))};
  im.complete&&im.naturalWidth?put():im.onload=put;
  $('kind').textContent=`Soal ${S.n+1}, ${q.o?'pilihan ganda':'isian singkat'}`;$('q').textContent=q.q;
  $('txt').hidden=!!q.o;$('opts').hidden=!q.o;
- $('opts').innerHTML=(q.o||[]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${r?r.t===o:d===o}" ${r?'disabled':''} class="${r?o===q.s?'r':o===r.t?'w':'':d===o?'sel':''}">${'ABCD'[i]}. ${o}</button>`).join('');
+ $('opts').innerHTML=(q.o||[]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${r?r.t===o:d===o}" ${r?'disabled':''} class="${r?o===q.s?'r':o===r.t?'w':'':d===o?'sel':''}">${'ABCD'[i]}. ${esc(o)}</button>`).join('');
  $('ans').value=q.o?'':r?r.t:d;$('ans').disabled=!!r;
  $('act').hidden=!!r;$('nx').hidden=!r;$('fb').textContent='';
  if(r){const h=document.createElement('h3'),p=document.createElement('p');h.className=r.ok?'r':'w';h.textContent=r.ok?'Benar':'Belum tepat';if(!r.ok||!q.o)h.textContent+=`: ${q.s}`;p.textContent=q.e;$('fb').append(h,p);
@@ -97,7 +100,7 @@ function draw(focus){
   if(focus)$('next').focus({preventScroll:true})}
 }
 function finish(){const g=good();$('big').textContent=`${g}/${Q.length}`;$('msg').textContent=g===Q.length?'Semua benar.':`${Q.length-g} soal perlu diulang.`;$('again').hidden=g===Q.length;
- $('rev').innerHTML=Q.map((q,i)=>`<button data-i="${i}"><img src="${q.i}.jpg" alt=""><span><b style="color:var(--${S.A[i]?.ok?'ok':'no'})">${i+1}. ${S.A[i]?.ok?'Benar':'Salah'}</b>${q.s}</span></button>`).join('')}
+ $('rev').innerHTML=Q.map((q,i)=>`<button data-i="${i}"><img src="${foto('',q.i)}" alt=""><span><b style="color:var(--${S.A[i]?.ok?'ok':'no'})">${i+1}. ${S.A[i]?.ok?'Benar':'Salah'}</b>${esc(q.s)}</span></button>`).join('')}
 const answer=(t,ok)=>{S.A[S.n]={t,ok};delete S.D[S.n];draw(true)};
 const open=e=>{const b=e.target.closest('[data-i]');if(b){S.n=+b.dataset.i;S.end=false;draw();scrollTo(0,0)}};
 $('nav').onclick=open;$('rev').onclick=open;
@@ -117,5 +120,5 @@ $('reset').onclick=()=>{S={n:0,A:{},D:{},end:false};draw();scrollTo(0,0)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const start=d=>{try{d=d?.A?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.A&&d.D)S=d;draw()};
 hot?.ready?hot.ready(start):start(hot?.data);
-}
+});
 </script></body></html>

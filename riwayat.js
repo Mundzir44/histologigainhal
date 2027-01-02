@@ -25,6 +25,6 @@ const Riwayat={
     el.innerHTML=`${nama?`<p class="nama">${nama}</p>`:''}<h2>${judul}</h2><p>${ket}</p><h3>Jumlah jawaban salah per percobaan</h3>
 <ol class="bar">${a.slice(awal).map((x,i)=>`<li><div><b>Percobaan ${awal+i+1}</b><small>${tgl(x.t)}<br>${x.n<x.total?`Mengulang ${x.n} soal yang salah`:`Semua ${x.total} soal`}</small></div><div class="t"><i style="width:${x.salah.length/max*100}%"></i></div><span><b>${x.salah.length} salah</b><small>${x.total-x.salah.length}/${x.total} benar</small></span></li>`).join('')}</ol>
 ${awal?`<p><small>Menampilkan 12 percobaan terakhir dari ${a.length}.</small></p>`:''}
-${sering.length?`<h3>Soal yang paling sering salah</h3><ul class="sering">${sering.map(([i,n])=>`<li><img src="${dir}${Q[i].i}.jpg" alt="" loading="lazy"><div><b>${Q[i].s}</b><small>${Q[i].q}</small><small>Salah di ${n} dari ${a.length} percobaan</small></div></li>`).join('')}</ul>`:''}
+${sering.length?`<h3>Soal yang paling sering salah</h3><ul class="sering">${sering.map(([i,n])=>`<li><img src="${foto(dir,Q[i].i)}" alt="" loading="lazy"><div><b>${esc(Q[i].s)}</b><small>${esc(Q[i].q)}</small><small>Salah di ${n} dari ${a.length} percobaan</small></div></li>`).join('')}</ul>`:''}
 <div class="row"><button type="button" data-hapus="1" data-kunci="${k}">Hapus riwayat</button></div>`}
 };

@@ -53,11 +53,11 @@ h2.j{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
 <section data-tab="statistik" hidden><h2 class="j">Statistik</h2><p>Perkembangan hasilmu setiap kali menyelesaikan kuis. Data ini hanya tersimpan di browser ini.</p>
 <section class="stat" id="st-saraf"></section><section class="stat" id="st-visus"></section><section class="stat" id="st-kulit"></section><section class="stat" id="st-tryout"></section></section>
 </main>
-<script src="riwayat.js?v=6"></script><script src="saraf/soal.js?v=3"></script><script src="visus/soal.js?v=4"></script><script src="kulit/soal.js?v=3"></script><script src="tryout/soal.js?v=6"></script><script src="bagian/data.js?v=7"></script><script src="materi/daftar.js?v=4"></script><script>
-{
+<script src="config.js"></script><script src="riwayat.js?v=7"></script><script src="saraf/soal.js?v=3"></script><script src="visus/soal.js?v=4"></script><script src="kulit/soal.js?v=3"></script><script src="tryout/soal.js?v=7"></script><script src="bank.js?v=7"></script><script src="bagian/data.js?v=7"></script><script src="materi/daftar.js?v=4"></script><script>
+Bank.siap.then(()=>{
 const KUIS=[['saraf','kuis-histo-saraf-1',SOAL_SARAF,'Jaringan saraf'],['visus','kuis-histo-visus-1',SOAL_VISUS,'Organ visus dan palpebra'],['kulit','kuis-histo-kulit-1',SOAL_KULIT,'Kulit dan aurikula'],['tryout','kuis-histo-tryout-1',SOAL_TRYOUT,'Tryout gabungan']];
 const isi=()=>{for(const [d,k,Q,n] of KUIS){Riwayat.gambar(document.getElementById('st-'+d),k,Q,d+'/',n);
- const a=Riwayat.baca(k),z=a[a.length-1];document.querySelector(`[data-k="${k}"]`).lastChild.textContent=z?` ${a.length} percobaan, terakhir salah ${z.salah.length} dari ${z.total}.`:' Belum pernah diselesaikan.'}};
+ const a=Riwayat.baca(k),z=a[a.length-1],el=document.querySelector(`[data-k="${k}"]`);el.firstChild.textContent=`${Q.paket||Q.length} soal.`;el.lastChild.textContent=z?` ${a.length} percobaan, terakhir salah ${z.salah.length} dari ${z.total}.`:' Belum pernah diselesaikan.'}};
 const bagian=()=>{let s={};try{s=JSON.parse(localStorage.getItem('kuis-histo-bagian-1'))||{}}catch(e){}
  const teks=(b,m,n)=>{const x=s[b.id]?.[m];return x?`<small>${n}: ${x.ok}/${x.n} langsung benar</small>`:''};
  document.getElementById('bg').innerHTML=[['saraf','Jaringan saraf'],['visus','Organ visus dan palpebra'],['kulit','Kulit dan aurikula']].map(([p,n])=>`<h3 class="bh">${n}</h3><div class="bs">${BAGIAN.filter(b=>b.p===p).map(b=>`<a href="bagian/#${b.id}"><img src="${p}/${b.isi[0][0]}.jpg" alt="" loading="lazy"><span><b>${b.nama}</b><small>${b.isi.length} struktur</small>${teks(b,'pg','Pilihan ganda')}${teks(b,'isi','Isian')}</span></a>`).join('')}</div>`).join('')};
@@ -67,5 +67,5 @@ document.getElementById('jml').textContent=`${MATERI.length} file. Buka langsung
 document.getElementById('file').innerHTML=MATERI.map(m=>`<li>${m.gambar?`<img src="materi/${m.gambar}" alt="">`:'<span class="kosong">PDF</span>'}<div><h3>${m.judul}</h3><p>${m.ket||''}</p><p><b>${[m.halaman&&m.halaman+' halaman',m.ukuran].filter(Boolean).join(', ')}</b></p></div><div class="row"><a class="tbl go" href="materi/${m.file}" target="_blank" rel="noopener">Buka</a><a class="tbl" href="materi/${m.file}" download>Unduh</a></div></li>`).join('');
 Riwayat.tombolHapus(document.querySelector('[data-tab=statistik]'),b=>b.dataset.kunci,isi);
 addEventListener('hashchange',buka);addEventListener('pageshow',()=>{isi();bagian()});isi();bagian();buka();
-}
+});
 </script></body></html>
