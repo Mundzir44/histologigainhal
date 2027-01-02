@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pentul, simulasi tentamen anatomi</title>
+<meta name="description" content="Simulasi tentamen anatomi blok neurosensori: 40 meja, satu pentul per meja, 30 detik. Ada latihan per praktikum dan pembahasan.">
+<meta property="og:title" content="Pentul, simulasi tentamen anatomi"><meta property="og:description" content="Latihan 40 meja, 30 detik per meja, dengan pembahasan."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 16V35' stroke='%230b5d57' stroke-width='3.4'/%3E%3Ccircle cx='18' cy='11' r='10' fill='%23ffd60a' stroke='%230b5d57' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Kain bedah hijau tua, jaringan merah muda, kepala pentul kuning */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#062320);--ink:light-dark(#082f2b,#eafaf6);--kain:light-dark(#0b5d57,#0a3f3b);--muda:light-dark(#ffd3da,#5a2636);--tint:light-dark(#e5f5f1,#0d3531);--line:light-dark(#7ba8a1,#4d827b);--kuning:#ffd60a;--ok:light-dark(#08704a,#6fe3b0);--no:light-dark(#b8143c,#ff97ac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{height:100%}body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.judul{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;font-weight:900;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px;font-weight:700}
+p{margin:0}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;border:2px solid currentColor;background:none;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}.b:hover{transform:translateY(-2px)}.b.k{background:var(--kuning);border-color:var(--kuning);color:#082f2b}.b:disabled{opacity:.5;cursor:default;transform:none}
+input[type=text],input[type=password],textarea,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}textarea{display:block;resize:vertical}
+:focus-visible{outline:3px solid light-dark(#d6336c,#ffd60a);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,3vw)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@keyframes masuk{from{opacity:0;transform:translateX(36px)}}@keyframes tancap{from{transform:translate(-50%,-160%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--kain);color:#fff}#top>div{max-width:1240px;margin:auto;padding:12px max(16px,3vw);display:flex;gap:16px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 27px/1 Gabarito,sans-serif;min-height:44px}.logo svg{width:26px;height:36px;transition:transform .2s}.logo:hover svg{transform:translateY(5px)}
+#nav{display:flex;gap:4px}#nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:600}#nav a:hover{background:#ffffff22}#nav [aria-current]{background:#fff;color:#0b5d57}
+@media(max-width:640px){#nav{position:fixed;z-index:9;inset:auto 0 0;background:var(--kain);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-between}#nav a{padding:0 13px}body{padding-bottom:62px}body.ujian{padding-bottom:0}}body.ujian footer{display:none}
+</style>
+<header id="top"><div><a class="logo" href="#home" aria-label="Pentul, ke beranda"><svg viewBox="0 0 26 36" aria-hidden="true"><path d="M13 16V35" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="10" r="9.5" fill="#ffd60a"/><circle cx="10" cy="7" r="2.6" fill="#fff8d0"/></svg>Pentul</a>
+<nav id="nav" aria-label="Menu"><a href="#simulasi">Simulasi</a><a href="#latihan">Latihan</a><a href="#hasil">Hasil</a></nav></div></header>
+
+<style>
+/* Panggung foto + pentul, dipakai di semua halaman */
+.foto{position:relative;width:fit-content;max-width:100%;margin:auto;transition:transform .35s}.foto>img{display:block;max-width:100%;max-height:var(--h,60vh);user-select:none;-webkit-user-drag:none}
+.pin{position:absolute;width:44px;height:58px;padding:0;border:0;background:none;transform:translate(-50%,-100%);animation:tancap .35s ease-out}
+.pin svg{display:block;width:26px;height:58px;margin:auto;overflow:visible}button.pin{cursor:pointer}.rapat .pin{width:26px;height:38px}.rapat .pin svg{width:17px;height:38px}.pin[aria-pressed=true] circle:first-of-type,.pin.on circle:first-of-type{fill:#ff3d6e}
+.nm{position:absolute;z-index:3;transform:translate(-50%,8px);background:#082f2b;color:#fff;font-weight:700;font-size:15px;line-height:1.25;padding:6px 12px;border-radius:10px;pointer-events:none;width:max-content;max-width:260px;text-align:center}.nm small{display:block;font-weight:400;font-size:14px;margin-top:2px}.pin.on{z-index:2}
+#hero{background:var(--kain);color:#fff;overflow:hidden}#hero>div{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(16px,3vw) clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+#hero p{font-size:19px;margin:16px 0 24px;max-width:36ch}#hero small{display:block;text-align:center;font-size:15px;margin-top:8px}
+@media(max-width:820px){#hero>div{grid-template-columns:minmax(0,1fr)}}
+.prak{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:22px}
+.prak>*{text-align:start;border:0;border-radius:22px;padding:18px 20px;background:var(--tint);display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;cursor:pointer;transition:transform .15s}.prak>:not(:disabled):hover{transform:translateY(-3px)}.prak>:disabled{cursor:default;background:none;box-shadow:inset 0 0 0 2px var(--tint)}
+.prak i{font:900 40px/1 Gabarito,sans-serif;color:light-dark(#0b5d57,#ffd60a)}.prak b{display:block;line-height:1.25}.prak small{font-size:15px}
+.pita{background:var(--muda)}.pita .w{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+</style>
+<main id="v">
+<section data-v="home"><div id="hero"><div><div><h1>Simulasi tentamen anatomi</h1><p>Empat puluh meja, satu pentul per meja, 30 detik sebelum bel. Tulis jawabannya, lalu pindah.</p><div class="row"><a class="b k" href="#simulasi">Mulai simulasi</a><a class="b" href="#latihan">Latihan santai</a></div></div><div><div id="hf" style="--h:62vh"></div><small>Tekan pentulnya untuk melihat namanya</small></div></div></div>
+<div class="w"><h2>Tujuh praktikum blok neurosensori</h2><div class="prak" data-prak></div></div>
+<div class="pita"><div class="w"><div><h2 id="lj"></h2><p id="lp" style="margin-top:8px"></p></div><div id="lb"></div></div></div></section>
+
+<style>
+.atur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin:26px 0}.atur fieldset{border:0;padding:0;margin:0}.atur legend{font-weight:700;padding:0;margin-bottom:10px}
+.chip{display:flex;flex-wrap:wrap;gap:8px}.chip label{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:99px;background:var(--tint);font-weight:600;cursor:pointer}.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.chip label:has(:checked){background:var(--kain);color:#fff}.chip label:has(:disabled){opacity:.5}.chip label:has(:focus-visible){outline:3px solid light-dark(#d6336c,#ffd60a);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:calc(100vh - 68px)}
+.pg{position:relative;background:light-dark(#0b5d57,#041a18);display:grid;place-items:center;overflow:hidden;padding:20px}.pg .b{position:absolute;right:14px;bottom:14px;color:#fff;background:#082f2bcc;border-color:#ffffff66;min-height:44px;padding:6px 16px}
+.tanya{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:18px;justify-content:center;animation:masuk .3s ease-out}.tanya h2{font-size:clamp(24px,2.6vw,34px)}
+.atas{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}.jam{font:900 62px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}.jam.g{color:var(--no)}
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;background:light-dark(#0b5d57,#ffd60a);border-radius:9px}
+.fb{border-radius:18px;padding:18px 20px;background:var(--tint)}.fb h3{margin-bottom:6px}.r{color:var(--ok)}.x{color:var(--no)}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr);min-height:0}.pg{--h:40vh!important;padding:12px}.tanya{gap:14px}.jam{font-size:44px}}
+.skor{background:var(--kain);color:#fff}.skor .w{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center}.skor .n{font:900 clamp(80px,14vw,150px)/.9 Gabarito,sans-serif;color:var(--kuning)}
+.brs{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 70px;gap:8px 16px;align-items:center;margin-top:18px}.brs .bar{height:18px}.brs b:nth-child(3n){text-align:end}@media(max-width:600px){.brs{grid-template-columns:minmax(0,120px) minmax(0,1fr) 52px;gap:10px 12px;line-height:1.25}}
+.ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}.ul li{background:var(--tint);border-radius:18px;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.ul .foto{--h:100px}.ul .pin{width:18px;height:30px;animation:none}.ul .pin svg{width:13px;height:30px}.ul small{display:block;font-size:15px;line-height:1.4}.ul .kt{background:var(--kain);border-radius:12px;padding:6px;overflow:hidden}
+</style>
+<section data-v="simulasi" hidden></section><section data-v="latihan" hidden></section><section data-v="hasil" hidden></section>
+<style>
+.kel{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}.daf{display:grid;gap:10px}.daf button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;text-align:start;border:0;border-radius:16px;padding:10px;background:var(--tint);cursor:pointer;line-height:1.3}.daf button[aria-pressed=true]{background:var(--kain);color:#fff}.daf img{width:76px;height:58px;object-fit:cover;border-radius:10px;background:#0b5d57}.daf small{display:block;font-size:14px}
+#pgA{border-radius:22px;--h:58vh;cursor:crosshair}#pgA .pin{touch-action:none;cursor:grab}
+.du{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:16px 0}@media(max-width:820px){.kel,.du{grid-template-columns:minmax(0,1fr)}.daf{display:flex;overflow-x:auto}.daf button{flex:0 0 230px}}
+.q{background:var(--tint);border-radius:18px;padding:18px;display:grid;gap:12px;margin-top:14px}.q label,.du label{display:block;font-weight:700}.q label>*,.du label>*{margin-top:5px;font-weight:400}.q .chip button{min-height:44px;border:2px solid var(--line);background:none;border-radius:99px;padding:4px 14px;cursor:pointer;font-size:15px}
+.un{position:relative;overflow:hidden}.un input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#toast{position:fixed;z-index:20;left:50%;bottom:84px;transform:translateX(-50%);background:#082f2b;color:#fff;border-radius:99px;padding:8px 10px 8px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 0 0 2px #ffffff44;width:max-content;max-width:94vw}#toast .b{min-height:44px;padding:4px 16px}
+</style>
+<section data-v="admin" hidden></section></main><footer class="w" style="padding-block:24px;font-size:15px">Foto preparat milik Departemen Anatomi FK UII, dipakai dengan izin. Label dari catatan praktikum Nayla Zahra. Ini bahan latihan, jadi tetap cocokkan dengan buku panduan. <a href="#admin" style="display:inline-block;padding:10px 0">Masuk admin</a></footer><div id="toast" role="status" hidden></div>
+<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
