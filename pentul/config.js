@@ -3,6 +3,6 @@
 // JANGAN pernah memasukkan secret key atau service_role key di sini.
 // Selama masih kosong, web memakai soal bawaan di data.js.
 const KONFIG={
-url:'',
-kunci:'',
+url:'https://lwjkznjccqovaqpbdwfk.supabase.co',
+kunci:'sb_publishable_qjMpbQaC2rzDzFeV_zbTwQ_IhymK4wV',
 };
